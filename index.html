@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>GYM Club</title>
 <meta name="claude:search" content="App móvil para un reto de gimnasio entre amigos: clasificación trimestral con cuenta atrás, entrenos verificados con foto y aprobados por el grupo, máquinas en 3D con técnica, marcas de fuerza, seguimiento del peso y retos personales. Estilo oscuro y futurista con acentos naranja y turquesa. Parecido a una app de fitness social o a una liga de entrenamiento.">
-<meta name="theme-color" content="#06080B">
+<meta name="theme-color" content="#07090D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GYM Club">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png?v=2">
+<link rel="icon" href="icons/icon-192.png?v=2">
 <style>
 :root{
   --bg:#06080B; --bg2:#0B0F14; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
@@ -172,7 +172,7 @@ textarea.in{height:auto;min-height:120px;padding:12px 14px;line-height:1.4;resiz
 /* auth */
 .auth{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:24px 4px}
 .logo{display:flex;align-items:center;gap:12px;margin-bottom:28px}
-.logo .mk{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#FF8A2A,#FF5E00);display:grid;place-items:center;box-shadow:0 14px 40px -12px rgba(255,122,26,.8)}
+.logo .mk{width:64px;height:64px;border-radius:18px;background:#07090D url(icons/icon-192.png?v=2) center/cover;border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 40px -14px rgba(255,122,26,.7)}
 .logo b{font-size:30px;font-weight:900;letter-spacing:-.03em}
 .demo{position:fixed;left:16px;bottom:calc(var(--tab) + var(--safeB) + 18px);z-index:30;font-size:10px;font-weight:800;letter-spacing:.1em;padding:4px 8px;border-radius:8px;
   background:rgba(255,197,61,.15);border:1px solid rgba(255,197,61,.4);color:#FFD978;cursor:pointer}
@@ -259,6 +259,9 @@ details.day summary::-webkit-details-marker{display:none}
 .seg.big button{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;font-weight:700}
 .card.install{border-color:rgba(255,122,26,.45);background:linear-gradient(135deg,rgba(255,122,26,.14),rgba(25,194,176,.06))}
 .card.install .row>.ico{color:var(--acc2);width:26px;height:26px;flex:none}
+.card.prueba{border-color:rgba(25,194,176,.45);background:linear-gradient(135deg,rgba(25,194,176,.14),rgba(255,122,26,.06))}
+.card.prueba .row>.ico{color:var(--teal2);width:26px;height:26px;flex:none}
+.nofoto{display:block;margin-top:6px;font-size:12px;font-weight:700;color:var(--acc2)}
 
 </style>
 </head>
@@ -341,7 +344,7 @@ const P = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   shield: '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
-  list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>', download: '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', send: '<path d="M4 12 20 4l-6 16-3-7z"/>', image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>', fork: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>', download: '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>', flask: '<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', send: '<path d="M4 12 20 4l-6 16-3-7z"/>', image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>', fork: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   caret: '<path d="m9 6 6 6-6 6"/>', swap: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', cube: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
 };
@@ -535,7 +538,8 @@ function buildModel(S) {
   const now = Date.now(), today = isoDay(), members = S.profiles.length;
   const W = S.workouts.map(w => ({ ...w, ...statusOf(w, S.votes, S.settings, members, now) }));
   const { y, q } = quarterOf();
-  const valid = W.filter(w => w.st === 'valido');
+  const desde = S.settings.inicio || '2027-01-01';
+  const valid = W.filter(w => w.st === 'valido' && w.dia >= desde); // antes del inicio: solo prueba, no suma
   const extra = (u, yy, qq) => S.extra.filter(e => e.usuario === u && e.anio === yy && e.trimestre === qq).reduce((a, e) => a + e.puntos, 0);
   const qPoints = (u, yy, qq) => valid.filter(w => w.usuario === u && inQuarter(w.dia, yy, qq)).length + extra(u, yy, qq);
   const yearTotal = (u, yy) => valid.filter(w => w.usuario === u && w.dia.startsWith(String(yy))).length + [1, 2, 3, 4].reduce((a, k) => a + extra(u, yy, k), 0);
@@ -547,7 +551,7 @@ function buildModel(S) {
   };
   const rank = (yy, qq) => S.profiles.map(p => ({
     p, pts: qPoints(p.id, yy, qq), total: yearTotal(p.id, yy),
-    pend: W.filter(w => w.usuario === p.id && inQuarter(w.dia, yy, qq) && (w.st === 'pendiente' || w.st === 'disputa')).length,
+    pend: W.filter(w => w.usuario === p.id && w.dia >= desde && inQuarter(w.dia, yy, qq) && (w.st === 'pendiente' || w.st === 'disputa')).length,
     today: W.some(w => w.usuario === p.id && w.dia === today && w.st !== 'rechazado'),
     streak: streak(p.id),
   })).sort((a, b) => b.pts - a.pts || b.total - a.total || a.p.nombre.localeCompare(b.p.nombre));
@@ -650,7 +654,7 @@ const blobToDataURL = b => new Promise(r => { const f = new FileReader(); f.onlo
 // ============================================================
 
 const DEFAULT_SETTINGS = {
-  id: 1, nombre_reto: 'GYM Club', anio: new Date().getFullYear(), codigo_grupo: 'GYM2027',
+  id: 1, inicio: '2027-01-01', nombre_reto: 'GYM Club', anio: new Date().getFullYear(), codigo_grupo: 'GYM2027',
   premio: 'Parrillada en Pasiones (sin bebida)', precio_max: 30, correr_km: 8, correr_max_min: 45, horas_voto: 24, auto_validar: true,
   normas: 'CHEQUEO TRIMESTRAL\n1 punto por día entrenado. Al terminar cada trimestre se resetean los números.\nEl que menos días entrene en el trimestre paga la comida o cena pactada (sin bebida).\nEn caso de empate, queda por debajo quien lleve menos entrenamientos totales en el año.\nSOLO CUENTA GYM O CORRER 8 km EN MENOS DE 45 minutos (45:00 no incluido).\nPara que cuente el entreno tiene que haber foto en el momento, hecha desde la app.\nUn compañero aprueba la foto. Si alguien la niega, se vota por mayoría en 24 horas.\nSi nadie dice nada en 24 horas, el entreno queda validado.\nNO CUENTAN OTROS DEPORTES NI ACTIVIDADES INDOOR O AL AIRE LIBRE.\nNo hay excusas.',
 };
@@ -764,7 +768,7 @@ function demoBackend() {
     { id: 'juan', nombre: 'Juan', apodo: 'Juan', capitan: false, altura_cm: 176, nivel: 'avanzado', pesaje_dias: 7, peso_publico: false, c: '#B49CFF', pts: 54, tot: 203 },
     { id: 'biasi', nombre: 'Biasi', apodo: 'Biasi', capitan: false, altura_cm: 181, nivel: 'intermedio', pesaje_dias: 14, peso_publico: false, c: '#7FD3FF', pts: 52, tot: 191 },
   ];
-  const r = rng(7), S = { settings: { ...DEFAULT_SETTINGS, anio: y }, profiles: [], workouts: [], votes: [], extra: [], cierres: [], lifts: [], retos: [], weights: [] };
+  const r = rng(7), S = { settings: { ...DEFAULT_SETTINGS, anio: y, inicio: `${y}-01-01` }, profiles: [], workouts: [], votes: [], extra: [], cierres: [], lifts: [], retos: [], weights: [] };
   let n = 0; const id = () => 'd' + (++n);
   P.forEach(p => S.profiles.push({ id: p.id, nombre: p.nombre, apodo: p.apodo, capitan: p.capitan, altura_cm: p.altura_cm, nacimiento: p.nacimiento || null,
     objetivo: p.objetivo || null, nivel: p.nivel, pesaje_dias: p.pesaje_dias, peso_publico: p.peso_publico, foto: null, creado: qs.toISOString() }));
@@ -1310,6 +1314,17 @@ function closeModal() { const m = $('#modal'); if (m._onClose) m._onClose(); m._
 const mh = t => `<div class="mh"><h3>${t}</h3><button class="x" data-act="close">${ico('x', 's')}</button></div>`;
 
 // ---------- carga ----------
+// ---------- modo prueba hasta que empieza el reto ----------
+const inicio = () => S?.settings?.inicio || '2027-01-01';
+const enPrueba = () => M && M.today < inicio();
+function pruebaCard() {
+  if (!enPrueba()) return '';
+  const d = daysBetween(new Date(), parseDay(inicio()));
+  return `<div class="card prueba"><div class="row">${ico('flask')}<div class="grow"><div class="tag">Modo prueba</div>
+    <b style="font-size:17px">El reto empieza el ${esc(parseDay(inicio()).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }))}</b>
+    <div class="small muted" style="margin-top:4px">Quedan ${plural(d, 'día', 'días')}. Probad todo: subid fotos, aprobad y escribid en el chat. Hasta entonces los puntos no cuentan.</div></div></div></div>`;
+}
+
 // ---------- instalar como app (Android y iPhone) ----------
 let DEFER = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); DEFER = e; if (S && tab === 'home') render(); });
@@ -1392,6 +1407,7 @@ function vHome() {
       : `A <b style="color:var(--ink)">${esc(name(cb.last.p))}</b> le faltan ${cb.need} días y solo quedan ${cb.avail}. Ve reservando mesa 🍖`}</div>` : ''}
   </div>
 
+  ${pruebaCard()}
   ${installCard()}
   ${activeCena() ? cenaCard(activeCena()) : ''}
   ${todayW ? `<div class="card"><div class="row">${ico('check', 'l')}<div class="grow"><b>Hoy ya has sumado</b><div class="small muted">${todayW.tipo === 'correr' ? 'Carrera' : 'Gym'} · ${stLabel(todayW)}</div></div>
@@ -1501,7 +1517,7 @@ function vChat() {
     if (x.k === 'm') { const m = x.m, mine = m.usuario === uid, p = prof(m.usuario), cont = prevU === m.usuario; prevU = m.usuario; const u = m.foto ? (urls[m.foto] || '') : '';
       return `${sep}<div class="msg ${mine ? 'me' : ''} ${cont ? 'cont' : ''}">${mine ? '' : (cont ? '<div class="avsp"></div>' : av(p, 's'))}
         <div class="bub" ${mine || me().capitan ? `data-act="msgmenu" data-id="${m.id}"` : ''}>${!mine && !cont ? `<b class="who" style="color:${colorOf(p)}">${esc(name(p))}</b>` : ''}
-        ${m.foto ? `<div class="mph" data-act="photo" data-src="${esc(u)}" style="background-image:url('${esc(u)}')"></div>` : ''}${m.texto ? `<div class="tx">${esc(m.texto)}</div>` : ''}<span class="tm">${hhmm(m.creado)}</span></div></div>`; }
+        ${m.foto ? `<div class="mph" data-act="photo" data-src="${esc(u)}" style="background-image:url('${esc(u)}')"></div>` : ''}${m.texto ? `<div class="tx">${esc(m.texto)}</div>` : ''}${saysTrained(m.texto) && isoDay(new Date(m.creado)) === M.today && !hasToday(m.usuario) ? `<span class="nofoto"${mine ? ' data-act="train"' : ''}>📸 ${mine ? 'Sube tu foto para que cuente' : 'Sin foto todavía: no suma'}</span>` : ''}<span class="tm">${hhmm(m.creado)}</span></div></div>`; }
     prevU = '';
     if (x.k === 'w') { const w = x.w, p = prof(w.usuario), u = urls[w.foto] || '', ua = urls[w.foto_app] || '';
       const can = w.usuario !== uid && w.open && (w.st === 'pendiente' || w.st === 'disputa'), my = S.votes.find(v => v.entreno === w.id && v.votante === uid);
@@ -1542,10 +1558,23 @@ async function shrink(file, max = 1400) {
   const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
 }
+// ¿El mensaje dice que ha entrenado? Entonces tiene que subir su foto en el botón naranja
+const TRAIN_RE = /(gym|gim(nasio|na)?|entren(o|ado|ando|ar|é)|ido a (entrenar|correr)|fu[ií] a (entrenar|correr)|corr(ido|í|er|iendo)|\b\d+([.,]\d+)?\s?km\b|pierna|pecho|espalda|hombro|b[ií]ceps|tr[ií]ceps|cardio|pesas|sentadilla|press|reventado|sesi[oó]n)/i;
+const hasToday = u => M.W.some(w => w.usuario === u && w.dia === M.today && w.st !== 'rechazado');
+const saysTrained = t => TRAIN_RE.test(t || '');
 function sendChat() {
   const t = (DRAFT || '').trim(); if (!t && !CHAT_PHOTO) return;
   const ph = CHAT_PHOTO?.blob || null;
-  run(async () => { await api.sendMsg(uid, t, ph); DRAFT = ''; CHAT_PHOTO = null; STICK = true; });
+  run(async () => { await api.sendMsg(uid, t, ph); DRAFT = ''; CHAT_PHOTO = null; STICK = true; }).then(ok => {
+    if (ok && (saysTrained(t) || ph) && !hasToday(uid)) fotoReminder(!!ph);
+  });
+}
+function fotoReminder(conFoto) {
+  openModal(`${mh('📸 ¿Has entrenado hoy?')}
+    <div class="small dim" style="margin-bottom:8px">${conFoto ? 'Las fotos del chat no cuentan para el reto.' : 'Contarlo en el chat no suma.'} Para que el día cuente tienes que <b>subir tu foto del entreno</b> con el botón naranja de la cámara, y que <b>un compañero la apruebe</b>.</div>
+    <div class="tiny muted" style="margin-bottom:14px">La foto tiene que ser de ese momento, hecha desde la app.</div>
+    <button class="btn pri full" style="height:52px" data-act="train">${ico('camera')} Subir mi foto del entreno</button>
+    <button class="btn ghost full" style="margin-top:8px" data-act="close">Luego</button>`);
 }
 let STICK = true;
 
@@ -1919,6 +1948,7 @@ function openSettings() {
   openModal(`${mh('Ajustes del capitán')}
     <div class="card"><h2>${ico('trophy', 's')} El reto</h2>
       <label class="f">Nombre del reto</label><input class="in" id="sn" value="${esc(s.nombre_reto)}">
+      <label class="f">Empieza a contar el</label><input class="in" id="si" type="date" value="${esc(s.inicio || '2027-01-01')}">
       <label class="f">Qué paga el último</label><input class="in" id="sp" value="${esc(s.premio)}">
       <div class="grid2"><div><label class="f">Precio máximo (€)</label><input class="in" id="sx" inputmode="decimal" value="${s.precio_max}"></div>
       <div><label class="f">Código del grupo</label><input class="in" id="sc" value="${esc(s.codigo_grupo)}"></div></div></div>
@@ -1942,7 +1972,7 @@ function openSettings() {
       ${ex.map(e => `<div class="rk"><div class="grow"><b>${esc(prof(e.usuario).nombre)}</b> <span class="small muted">T${e.trimestre} · ${esc(e.motivo || '')}</span></div><b>${e.puntos > 0 ? '+' : ''}${e.puntos}</b><button class="x" data-del="${e.id}">${ico('trash', 's')}</button></div>`).join('')}</div>
     <div class="card"><h2>${ico('shield', 's')} Capitanes</h2>${S.profiles.map(p => `<div class="row" style="padding:6px 0"><div class="grow">${esc(p.nombre)}</div><label class="switch"><input type="checkbox" data-cap="${p.id}" ${p.capitan ? 'checked' : ''} ${p.id === uid ? 'disabled' : ''}><i></i></label></div>`).join('')}</div>`, { full: true });
   const n = v => parseFloat(String(v).replace(',', '.'));
-  $('#ssave').onclick = () => run(async () => api.updSettings({ nombre_reto: $('#sn').value.trim() || 'GYM Club', premio: $('#sp').value.trim(), precio_max: n($('#sx').value) || 0,
+  $('#ssave').onclick = () => run(async () => api.updSettings({ inicio: $('#si').value || s.inicio || '2027-01-01', nombre_reto: $('#sn').value.trim() || 'GYM Club', premio: $('#sp').value.trim(), precio_max: n($('#sx').value) || 0,
     codigo_grupo: $('#sc').value.trim() || s.codigo_grupo, correr_km: n($('#sk').value) || 8, correr_max_min: n($('#sm').value) || 45, horas_voto: parseInt($('#sh').value, 10) || 24,
     auto_validar: $('#sa').checked, normas: $('#sr').value }), 'Ajustes guardados');
   $('#csave').onclick = () => run(async () => api.saveCierre({ anio: M.y, trimestre: +$('#cq').value, perdedor: $('#cp').value, lugar: $('#cl').value.trim() || null, importe: n($('#ci').value) || null, pagado: $('#cpg').checked }), 'Cierre guardado');
@@ -1955,7 +1985,7 @@ function openSettings() {
 // ============================================================ ACCESO
 function authShell(inner) {
   $('#tabs').style.display = 'none';
-  view().innerHTML = `<div class="auth"><div class="logo"><div class="mk">${ico('dumbbell', 'l')}</div><div><b>GYM Club</b><div class="small muted">Entrena · suma · que pague otro</div></div></div>${inner}</div>`;
+  view().innerHTML = `<div class="auth"><div class="logo"><div class="mk"></div><div><b>GYM Club</b><div class="small muted">Entrena · suma · que pague otro</div></div></div>${inner}</div>`;
 }
 function renderLogin(mode = 'in') {
   authShell(`<div class="seg" style="margin-bottom:8px"><button class="${mode === 'in' ? 'on' : ''}" data-m="in">Entrar</button><button class="${mode === 'up' ? 'on' : ''}" data-m="up">Crear cuenta</button></div>
