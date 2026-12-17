@@ -279,6 +279,8 @@ details.day summary::-webkit-details-marker{display:none}
 .wdpick button.on{background:var(--acc);color:#1A0B00;border-color:transparent}
 details.day summary .ico{width:14px;height:14px;vertical-align:-2px;transition:transform .2s}
 details.day[open] summary .ico{transform:rotate(90deg)}
+.linkbtn{display:block;margin:14px auto 0;background:none;border:0;color:var(--teal2);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.btn.forgot{margin-top:10px;background:rgba(25,194,176,.1);border:1px solid rgba(25,194,176,.45);color:var(--teal2);font-weight:800}
 
 </style>
 </head>
@@ -703,6 +705,9 @@ function supaBackend() {
     demo: false,
     async session() { const { data } = await sb.auth.getSession(); return data.session; },
     onAuth(cb) { sb.auth.onAuthStateChange((_e, s) => cb(s)); },
+    onRecovery(cb) { sb.auth.onAuthStateChange(e => { if (e === 'PASSWORD_RECOVERY') cb(); }); },
+    async resetPassword(email) { ok(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname })); },
+    async newPassword(pass) { ok(await sb.auth.updateUser({ password: pass })); },
     async signIn(email, pass) { return ok(await sb.auth.signInWithPassword({ email, password: pass })); },
     async signUp(email, pass) { return ok(await sb.auth.signUp({ email, password: pass })); },
     async signOut() { await sb.auth.signOut(); },
@@ -857,7 +862,7 @@ function demoBackend() {
   const wait = (ms = 120) => new Promise(r => setTimeout(r, ms));
   return {
     demo: true,
-    async session() { return { user: { id: 'kike' } }; }, onAuth() {}, async signIn() {}, async signUp() {}, async signOut() { location.reload(); }, async join() {},
+    async session() { return { user: { id: 'kike' } }; }, onAuth() {}, onRecovery() {}, async resetPassword() {}, async newPassword() {}, async signIn() {}, async signUp() {}, async signOut() { location.reload(); }, async join() {},
     async load() { await wait(200); return { me: me(), ...JSON.parse(JSON.stringify(S)) }; },
     async photoUrls(paths) { return Object.fromEntries(paths.map(p => [p, p])); },
     async addWorkout(uid, { dia, tipo, blob, km, minutos, appBlob, nota }) {
@@ -2049,8 +2054,17 @@ function renderLogin(mode = 'in') {
     <label class="f">Contraseña</label><input class="in" id="ap" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}">
     ${mode === 'up' ? '<label class="f">Código del grupo</label><input class="in" id="ac" autocapitalize="characters" placeholder="Te lo pasa el capitán">' : ''}
     <button class="btn pri full" style="margin-top:18px" id="ago">${mode === 'up' ? 'Crear cuenta' : 'Entrar'}</button>
+    ${mode === 'in' ? '<button class="btn full forgot" id="aforgot">🔑 ¿Has olvidado la contraseña? Recupérala aquí</button>' : ''}
     ${standalone() ? '' : `<button class="btn ghost full" style="margin-top:10px" data-act="install">${ico('download', 's')} Ponla como app en tu móvil</button>`}`);
   view().querySelectorAll('[data-m]').forEach(b => b.onclick = () => renderLogin(b.dataset.m));
+  if ($('#aforgot')) $('#aforgot').onclick = () => {
+    openModal(`${mh('Recuperar la contraseña')}<div class="small dim" style="margin-bottom:12px">Pon el correo con el que te registraste. Te llega un enlace para poner una contraseña nueva.</div>
+      <label class="f">Correo</label><input class="in" id="fe" type="email" autocomplete="email" value="${esc(($('#ae')?.value || '').trim())}">
+      <button class="btn pri full" style="margin-top:14px" id="fgo">Enviarme el enlace</button>
+      <div class="tiny muted" style="margin-top:10px">Ábrelo en este mismo móvil. Si no lo ves, mira en «Spam» o «Promociones».</div>`);
+    $('#fgo').onclick = async () => { const e = $('#fe').value.trim(); if (!e) return toast('Pon tu correo');
+      try { await api.resetPassword(e); closeModal(); toast('Te hemos mandado el enlace. Mira tu correo 📬', 4000); } catch (err) { toast(err.message, 3600); } };
+  };
   $('#ago').onclick = async () => {
     const e = $('#ae').value.trim(), p = $('#ap').value;
     if (!e || p.length < 6) return toast('Correo y contraseña (mínimo 6 caracteres)');
@@ -2114,7 +2128,14 @@ document.addEventListener('click', e => {
 });
 
 // ============================================================ ARRANQUE
+function askNewPassword() {
+  openModal(`${mh('Pon tu contraseña nueva')}<label class="f">Contraseña nueva</label><input class="in" id="np" type="password" autocomplete="new-password">
+    <div class="tiny muted" style="margin-top:6px">Mínimo 6 letras o números.</div><button class="btn pri full" style="margin-top:14px" id="npgo">Guardar contraseña</button>`);
+  $('#npgo').onclick = async () => { const p = $('#np').value; if (p.length < 6) return toast('Mínimo 6 caracteres');
+    try { await api.newPassword(p); closeModal(); toast('Contraseña cambiada ✅', 3000); if (!S) location.reload(); } catch (err) { toast(err.message, 3600); } };
+}
 async function start() {
+  try { api.onRecovery(() => setTimeout(askNewPassword, 300)); } catch { /* demo */ }
   if (DEMO) { const b = document.createElement('div'); b.className = 'demo'; b.textContent = 'DEMO'; b.onclick = () => toast('Modo demo: datos de ejemplo, no se guarda nada', 3200); document.body.appendChild(b); }
   view().innerHTML = '<div class="spin"></div>';
   try {
