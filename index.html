@@ -257,6 +257,8 @@ details.day summary::-webkit-details-marker{display:none}
 .mini.si:after{content:'';position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;background:#33D17A;border:2px solid #0B0E13}
 .mini.no:after{content:'';position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;background:var(--bad);border:2px solid #0B0E13}
 .seg.big button{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;font-weight:700}
+.card.install{border-color:rgba(255,122,26,.45);background:linear-gradient(135deg,rgba(255,122,26,.14),rgba(25,194,176,.06))}
+.card.install .row>.ico{color:var(--acc2);width:26px;height:26px;flex:none}
 
 </style>
 </head>
@@ -339,7 +341,7 @@ const P = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   shield: '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
-  list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', send: '<path d="M4 12 20 4l-6 16-3-7z"/>', image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>', fork: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>', download: '<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', send: '<path d="M4 12 20 4l-6 16-3-7z"/>', image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>', fork: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   caret: '<path d="m9 6 6 6-6 6"/>', swap: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', cube: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
 };
@@ -1308,6 +1310,33 @@ function closeModal() { const m = $('#modal'); if (m._onClose) m._onClose(); m._
 const mh = t => `<div class="mh"><h3>${t}</h3><button class="x" data-act="close">${ico('x', 's')}</button></div>`;
 
 // ---------- carga ----------
+// ---------- instalar como app (Android y iPhone) ----------
+let DEFER = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); DEFER = e; if (S && tab === 'home') render(); });
+window.addEventListener('appinstalled', () => { DEFER = null; toast('¡Instalada! Ya la tienes en la pantalla de inicio 💪', 3600); if (S) render(); });
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const device = () => { const u = navigator.userAgent; if (/iphone|ipad|ipod/i.test(u) || (/macintosh/i.test(u) && navigator.maxTouchPoints > 1)) return /crios|fxios|edgios/i.test(u) ? 'ios-otro' : 'ios';
+  if (/android/i.test(u)) return /samsungbrowser/i.test(u) ? 'samsung' : 'android'; return 'pc'; };
+const installHidden = () => { try { return localStorage.getItem('gym_noinstall') === '1'; } catch { return false; } };
+function installCard() {
+  if (standalone() || installHidden()) return '';
+  return `<div class="card install"><div class="row">${ico('download')}<div class="grow"><b>Ponla como app en tu móvil</b><div class="small muted">Con su icono en la pantalla, sin abrir el navegador.</div></div>
+    <button class="x" data-act="noinstall" aria-label="Ocultar">${ico('x', 's')}</button></div><button class="btn pri full" style="margin-top:12px" data-act="install">${ico('download', 's')} Instalar GYM Club</button></div>`;
+}
+async function doInstall() {
+  if (DEFER) { DEFER.prompt(); const r = await DEFER.userChoice.catch(() => null); DEFER = null; if (r?.outcome !== 'accepted') render(); return; }
+  const d = device();
+  const steps = {
+    ios: ['Abre este enlace en <b>Safari</b>.', 'Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba), abajo en el centro.', 'Baja y toca <b>«Añadir a pantalla de inicio»</b>.', 'Toca <b>Añadir</b>. Ya tienes el icono naranja de GYM Club.'],
+    'ios-otro': ['Toca el botón <b>Compartir</b> de tu navegador.', 'Elige <b>«Añadir a pantalla de inicio»</b>.', 'Si no aparece, copia el enlace y ábrelo en <b>Safari</b>: allí siempre sale.'],
+    android: ['Abre este enlace en <b>Chrome</b>.', 'Toca los <b>tres puntos ⋮</b> de arriba a la derecha.', 'Toca <b>«Instalar aplicación»</b> (o «Añadir a pantalla de inicio»).', 'Confirma con <b>Instalar</b>. Ya la tienes como una app más.'],
+    samsung: ['Toca el <b>menú ☰</b> de abajo a la derecha.', 'Toca <b>«Añadir página a»</b> → <b>«Pantalla de inicio»</b>.', 'Confirma con <b>Añadir</b>.'],
+    pc: ['En el móvil, abre <b>gymclub-reto.netlify.app</b>.', '<b>iPhone:</b> en Safari, Compartir → «Añadir a pantalla de inicio».', '<b>Android:</b> en Chrome, los tres puntos ⋮ → «Instalar aplicación».'],
+  }[d];
+  openModal(`${mh('Ponla como app')}<ol class="steps">${steps.map(x => `<li>${x}</li>`).join('')}</ol>
+    <div class="tiny muted" style="margin-top:10px">Se abre a pantalla completa, como cualquier app, y se actualiza sola.</div>`);
+}
+
 let LIVE = false;
 function liveRefresh() {
   if (busy || !S || $('#modal').classList.contains('on')) return;
@@ -1363,6 +1392,7 @@ function vHome() {
       : `A <b style="color:var(--ink)">${esc(name(cb.last.p))}</b> le faltan ${cb.need} días y solo quedan ${cb.avail}. Ve reservando mesa 🍖`}</div>` : ''}
   </div>
 
+  ${installCard()}
   ${activeCena() ? cenaCard(activeCena()) : ''}
   ${todayW ? `<div class="card"><div class="row">${ico('check', 'l')}<div class="grow"><b>Hoy ya has sumado</b><div class="small muted">${todayW.tipo === 'correr' ? 'Carrera' : 'Gym'} · ${stLabel(todayW)}</div></div>
       <div class="ph" data-act="photo" data-src="${esc(urls[todayW.foto] || '')}" style="background-image:url('${esc(urls[todayW.foto] || '')}')"></div></div></div>`
@@ -1933,7 +1963,8 @@ function renderLogin(mode = 'in') {
     <label class="f">Correo</label><input class="in" id="ae" type="email" autocomplete="email">
     <label class="f">Contraseña</label><input class="in" id="ap" type="password" autocomplete="${mode === 'up' ? 'new-password' : 'current-password'}">
     ${mode === 'up' ? '<label class="f">Código del grupo</label><input class="in" id="ac" autocapitalize="characters" placeholder="Te lo pasa el capitán">' : ''}
-    <button class="btn pri full" style="margin-top:18px" id="ago">${mode === 'up' ? 'Crear cuenta' : 'Entrar'}</button>`);
+    <button class="btn pri full" style="margin-top:18px" id="ago">${mode === 'up' ? 'Crear cuenta' : 'Entrar'}</button>
+    ${standalone() ? '' : `<button class="btn ghost full" style="margin-top:10px" data-act="install">${ico('download', 's')} Ponla como app en tu móvil</button>`}`);
   view().querySelectorAll('[data-m]').forEach(b => b.onclick = () => renderLogin(b.dataset.m));
   $('#ago').onclick = async () => {
     const e = $('#ae').value.trim(), p = $('#ap').value;
@@ -1973,6 +2004,8 @@ document.addEventListener('click', e => {
     $('#dyes').onclick = () => run(async () => { await api.deleteWorkout(w); closeModal(); }, 'Entreno borrado'); return; }
   if (a === 'mach') { if ($('#modal').classList.contains('on')) closeModal(); return openMachine(id, machine(id) ? id : undefined); }
   if (a === 'filter') { FILTER = id; return render(); }
+  if (a === 'install') return doInstall();
+  if (a === 'noinstall') { try { localStorage.setItem('gym_noinstall', '1'); } catch { /* nada */ } return render(); }
   if (a === 'sub') { SUB = id; view().scrollTop = 0; return render(); }
   if (a === 'chatsend') return sendChat();
   if (a === 'chatphoto') return $('#cfile').click();
