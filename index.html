@@ -2351,11 +2351,15 @@ function afterChat(stick) {
   cin.oninput = () => { DRAFT = cin.value; grow(); }; grow();
   cin.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && matchMedia('(hover:hover)').matches) { e.preventDefault(); sendChat(); } };
   $('#cfile').onchange = async e => { const f = e.target.files[0]; if (!f) return; const blob = await shrink(f); CHAT_PHOTO = { blob, url: URL.createObjectURL(blob) }; render(); };
-  const toBottom = () => { v.scrollTop = v.scrollHeight; };
+  const toBottom = () => { const items = v.querySelectorAll('.msg, .evt, .daysep, .newsep'), last = items[items.length - 1];
+    try { last?.scrollIntoView({ block: 'end' }); } catch { /* navegador antiguo */ } v.scrollTop = v.scrollHeight; };
+  const insist = f => [0, 60, 250, 600, 1200].forEach(ms => setTimeout(() => { if (tab === 'chat') f(); }, ms));
   if (CHAT_ENTER) { CHAT_ENTER = false; const ns = $('#newsep');
-    if (ns) { KEEP_BOTTOM = false; const pin = v.querySelector('.pin'); v.scrollTop = Math.max(0, ns.offsetTop - (pin ? pin.offsetHeight + 24 : 20)); } else { KEEP_BOTTOM = true; toBottom(); } }
-  else if (stick) { KEEP_BOTTOM = true; toBottom(); }
-  v.onscroll = () => { if (tab === 'chat') KEEP_BOTTOM = v.scrollHeight - v.scrollTop - v.clientHeight < 140; };
+    if (ns) { KEEP_BOTTOM = false; const pin = v.querySelector('.pin'), goNew = () => { v.scrollTop = Math.max(0, ns.offsetTop - (pin ? pin.offsetHeight + 24 : 20)); }; goNew(); insist(goNew); }
+    else { KEEP_BOTTOM = true; toBottom(); insist(() => { if (KEEP_BOTTOM) toBottom(); }); } }
+  else if (stick) { KEEP_BOTTOM = true; toBottom(); insist(() => { if (KEEP_BOTTOM) toBottom(); }); }
+  let touching = false; v.ontouchstart = () => { touching = true; }; v.ontouchend = () => { touching = false; };
+  v.onscroll = () => { if (tab === 'chat' && touching) KEEP_BOTTOM = v.scrollHeight - v.scrollTop - v.clientHeight < 140; };
   v.querySelectorAll('img').forEach(im => { if (!im.complete) im.addEventListener('load', () => { if (tab === 'chat' && KEEP_BOTTOM) toBottom(); }, { once: true }); });
   requestAnimationFrame(() => { if (tab === 'chat' && KEEP_BOTTOM) toBottom(); });
   try { localStorage.setItem(SEEN_KEY, new Date().toISOString()); } catch { /* nada */ }
@@ -3020,7 +3024,7 @@ function vGroup() {
   <div class="card"><h2>${ico('book', 's')} Normas</h2><div class="small dim" style="white-space:pre-line;line-height:1.55">${esc(s.normas)}</div></div>
   ${cap ? `<button class="btn full" style="margin-bottom:12px" data-act="settings">${ico('gear', 's')} Ajustes del capitán</button>` : ''}
   <button class="btn ghost full" data-act="logout">${ico('logout', 's')} ${DEMO ? 'Reiniciar la demo' : 'Cerrar sesión'}</button>
-  <div class="tiny muted" style="text-align:center;margin-top:14px">GYM Club · v6</div>`;
+  <div class="tiny muted" style="text-align:center;margin-top:14px">GYM Club · v7.2</div>`;
 }
 // Fuerza relativa: lo que mueves (1RM estimado) dividido entre lo que pesas
 const relTxt = r => `${r.toFixed(2).replace('.', ',')}×`;
@@ -3180,7 +3184,7 @@ function renderJoin() {
 // ============================================================ EVENTOS
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act],[data-tab]'); if (!t) return;
-  if (t.dataset.tab) { if (t.dataset.tab === 'train') return openTrain(); if (t.dataset.tab === 'chat') { CHAT_FROM = unread() ? seen() : null; CHAT_ENTER = true; } tab = t.dataset.tab; view().scrollTop = 0; return render(); }
+  if (t.dataset.tab) { if (t.dataset.tab === 'train') return openTrain(); if (t.dataset.tab === 'chat') { CHAT_FROM = unread() ? seen() : null; CHAT_ENTER = true; } else view().scrollTop = 0; tab = t.dataset.tab; return render(); }
   const a = t.dataset.act, id = t.dataset.id;
   if (a === 'close') return closeModal();
   if (a === 'train') { if ($('#modal').classList.contains('on')) closeModal(); return openTrain(); }
