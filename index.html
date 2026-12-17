@@ -605,7 +605,7 @@ const EXS = [
   X('jalon_supino', 'lat', 'Jalón agarre supino', 'Espalda', ['Dorsal ancho', 'Bíceps'],
     ['Palmas hacia ti, a la anchura de los hombros.', 'Tira hasta la parte alta del pecho.', 'Estira del todo arriba.'],
     ['Echarse muy atrás', 'Medio recorrido'], { a: 'jalon', base: [0.45, 0.6, 0.75], inc: 5 }),
-  X('remo_mancuerna', 'deadlift', 'Remo con mancuerna a una mano', 'Espalda', ['Dorsal ancho', 'Romboides', 'Bíceps'],
+  X('remo_mancuerna', 'dumbbells', 'Remo con mancuerna a una mano', 'Espalda', ['Dorsal ancho', 'Romboides', 'Bíceps'],
     ['Rodilla y mano en el banco, espalda recta.', 'Tira de la mancuerna hacia la cadera.', 'Baja estirando el brazo.'],
     ['Girar el tronco', 'Tirar hacia el hombro'], { a: 'remo_barra', base: [0.2, 0.3, 0.42], mano: true, inc: 2 }),
   X('remo_maquina', 'row', 'Remo en máquina', 'Espalda', ['Dorsal ancho', 'Romboides', 'Trapecio'],
@@ -648,7 +648,7 @@ const EXS = [
   X('bulgara', 'mat', 'Sentadilla búlgara', 'Pierna', ['Cuádriceps', 'Glúteos'],
     ['Pie de atrás apoyado en un banco.', 'Baja hasta que la rodilla de atrás casi toque el suelo.', 'Sube con la pierna de delante.'],
     ['Pie de delante muy cerca', 'Tronco que se cae'], { a: 'zancadas', base: [0.08, 0.13, 0.18], mano: true, inc: 2 }),
-  X('goblet', 'rack', 'Sentadilla goblet', 'Pierna', ['Cuádriceps', 'Glúteos', 'Core'],
+  X('goblet', 'dumbbells', 'Sentadilla goblet', 'Pierna', ['Cuádriceps', 'Glúteos', 'Core'],
     ['Una mancuerna o kettlebell pegada al pecho.', 'Baja entre las piernas con el pecho alto.', 'Sube empujando el suelo.'],
     ['Redondear la espalda', 'Talones que se levantan'], { a: 'sentadilla', base: [0.2, 0.3, 0.42], inc: 2 }),
   X('hip_thrust', 'deadlift', 'Hip thrust con barra', 'Pierna', ['Glúteos', 'Isquiotibiales'],
@@ -693,7 +693,7 @@ const EXS = [
   X('buenos_dias', 'deadlift', 'Buenos días con barra', 'Pierna', ['Isquiotibiales', 'Lumbares', 'Glúteos'],
     ['Barra en los trapecios, rodillas apenas dobladas.', 'Lleva la cadera atrás inclinando el tronco.', 'Sube apretando glúteos.'],
     ['Espalda redonda', 'Demasiado peso'], { a: 'rumano', base: [0.3, 0.45, 0.6], inc: 5 }),
-  X('swing', 'deadlift', 'Swing con kettlebell', 'Pierna', ['Glúteos', 'Isquiotibiales', 'Core'],
+  X('swing', 'mat', 'Swing con kettlebell', 'Pierna', ['Glúteos', 'Isquiotibiales', 'Core'],
     ['Kettlebell entre las piernas.', 'Lanza la cadera adelante para subirla a la altura del pecho.', 'Deja que baje y repite.'],
     ['Subirla con los brazos', 'Hacer sentadilla en vez de bisagra'], { a: 'rumano', base: [0.2, 0.3, 0.42], inc: 4 }),
   // HOMBRO
@@ -734,7 +734,7 @@ const EXS = [
   X('curl_concentrado', 'dumbbells', 'Curl concentrado', 'Brazo', ['Bíceps'],
     ['Sentado, codo apoyado en la cara interna del muslo.', 'Sube la mancuerna hacia el hombro.', 'Baja despacio.'],
     ['Mover el codo', 'Ayudarte con el tronco'], { a: 'curl', base: [0.07, 0.1, 0.14], mano: true, inc: 2 }),
-  X('curl_polea', 'dumbbells', 'Curl de bíceps en polea', 'Brazo', ['Bíceps'],
+  X('curl_polea', 'cable', 'Curl de bíceps en polea', 'Brazo', ['Bíceps'],
     ['Barra en la polea baja.', 'Sube con los codos pegados.', 'Baja controlado.'],
     ['Inclinarse atrás', 'Mover los codos'], { a: 'curl', base: [0.18, 0.26, 0.35], inc: 2.5 }),
   X('curl_inclinado', 'dumbbells', 'Curl inclinado con mancuernas', 'Brazo', ['Bíceps'],
@@ -755,13 +755,13 @@ const EXS = [
   X('triceps_nuca', 'cable', 'Extensión de tríceps tras nuca', 'Brazo', ['Tríceps'],
     ['De espaldas a la polea, cuerda detrás de la cabeza.', 'Estira los brazos hacia delante y arriba.', 'Vuelve despacio.'],
     ['Abrir los codos', 'Arquear la espalda'], { a: 'triceps', base: [0.15, 0.22, 0.3] }),
-  X('patada_triceps', 'deadlift', 'Patada de tríceps', 'Brazo', ['Tríceps'],
+  X('patada_triceps', 'dumbbells', 'Patada de tríceps', 'Brazo', ['Tríceps'],
     ['Tronco inclinado, codo pegado al cuerpo.', 'Estira el brazo hacia atrás.', 'Vuelve sin mover el codo.'],
     ['Bajar el codo', 'Balancear'], { a: 'remo_barra', base: [0.05, 0.08, 0.11], mano: true, inc: 1 }),
   X('press_cerrado', 'bench', 'Press de banca agarre cerrado', 'Brazo', ['Tríceps', 'Pectoral'],
     ['Manos a la anchura de los hombros.', 'Baja con los codos pegados.', 'Empuja hasta estirar.'],
     ['Agarre demasiado estrecho', 'Abrir los codos'], { a: 'banca', base: [0.38, 0.55, 0.72] }),
-  X('fondos_banco', 'tower', 'Fondos en banco', 'Brazo', ['Tríceps'],
+  X('fondos_banco', 'bench', 'Fondos en banco', 'Brazo', ['Tríceps'],
     ['Manos en el borde de un banco, piernas delante.', 'Baja doblando los codos.', 'Sube estirando.'],
     ['Bajar demasiado', 'Abrir los codos'], { a: 'fondos', tipo: 'bw', inc: 0, rk: [8, 12, 18, 25, 32, 40] }),
   // CORE
@@ -777,7 +777,7 @@ const EXS = [
   X('giros_rusos', 'mat', 'Giros rusos', 'Core', ['Oblicuos', 'Abdomen'],
     ['Sentado, pies en el aire y tronco inclinado atrás.', 'Gira el tronco de un lado a otro.', 'Puedes llevar un disco.'],
     ['Mover solo los brazos', 'Encorvarte'], { a: 'crunch', tipo: 'bw', inc: 0, rk: [10, 20, 30, 40, 50, 60] }),
-  X('crunch_polea', 'mat', 'Crunch en polea', 'Core', ['Abdomen'],
+  X('crunch_polea', 'cable', 'Crunch en polea', 'Core', ['Abdomen'],
     ['De rodillas frente a la polea alta, cuerda junto a la cabeza.', 'Enrolla el tronco hacia abajo.', 'Vuelve despacio.'],
     ['Tirar con los brazos', 'Sentarse sobre los talones'], { a: 'crunch', base: [0.25, 0.38, 0.5], inc: 5 }),
   X('crunch_bici', 'mat', 'Crunch bicicleta', 'Core', ['Oblicuos', 'Abdomen'],
@@ -817,7 +817,7 @@ const EXS = [
   X('burpees', 'mat', 'Burpees', 'Cardio', ['Cardio', 'Pectoral', 'Cuádriceps'],
     ['Agáchate y apoya las manos.', 'Salta atrás a plancha y haz una flexión.', 'Vuelve y salta arriba.'],
     ['Cadera caída', 'Saltar sin control'], { a: 'plancha', tipo: 'bw', inc: 0, rk: [5, 10, 15, 20, 30, 40] }),
-  X('granjero', 'deadlift', 'Paseo del granjero', 'Core', ['Antebrazo', 'Trapecio', 'Core'],
+  X('granjero', 'dumbbells', 'Paseo del granjero', 'Core', ['Antebrazo', 'Trapecio', 'Core'],
     ['Una mancuerna pesada en cada mano.', 'Camina recto con pasos cortos.', 'Hombros atrás y abdomen firme.'],
     ['Encorvarse', 'Pasos largos'], { a: 'rumano', base: [0.3, 0.45, 0.6], mano: true, inc: 2 }),
 ];
@@ -1493,7 +1493,68 @@ function handle() { const h = new THREE.Group(); cyl(h, 0.02, 0.13, MAT.pad, 0, 
 function roller() { const r = new THREE.Group(); cyl(r, 0.055, 0.5, MAT.pad, 0, 0, 0, 'x'); return r; }
 function pecPad() { const p = new THREE.Group(); box(p, 0.08, 0.35, 0.14, MAT.pad, 0, 0, 0); return p; }
 
-// ============================================================ PERSONA (maniquí con cinemática inversa)
+// ---------- escenarios extra (solo para las animaciones nuevas) ----------
+function benchAt(g, ang, opts = {}) { // banco con respaldo inclinado «ang» grados (negativo = declinado)
+  const a = ang * Math.PI / 180, seatY = opts.seatY ?? 0.46;
+  box(g, 0.3, 0.08, 0.42, MAT.pad, 0, seatY, 0.3);
+  const L2 = opts.len ?? 0.82, dir = V(0, Math.sin(a), -Math.cos(a)), base = V(0, seatY + 0.02, 0.1), mid = base.clone().addScaledVector(dir, L2 / 2);
+  const back = box(g, 0.3, 0.08, L2, MAT.pad, mid.x, mid.y, mid.z); back.rotation.x = a;
+  rod(g, V(0, 0.04, 0.3), V(0, seatY - 0.04, 0.3), 0.04, MAT.frame); rod(g, V(0, 0.04, mid.z - 0.1), mid.clone().add(V(0, -0.06, 0)), 0.04, MAT.frame);
+  box(g, 0.5, 0.05, 0.08, MAT.frame, 0, 0.03, 0.45); box(g, 0.5, 0.05, 0.08, MAT.frame, 0, 0.03, base.z + dir.z * L2 * 0.8);
+  if (opts.uprights) [-0.55, 0.55].forEach(x => { const top = base.clone().addScaledVector(dir, L2 * 0.82); box(g, 0.07, top.y + 0.55, 0.07, MAT.frame, x, (top.y + 0.55) / 2, top.z - 0.05); box(g, 0.08, 0.05, 0.12, MAT.acc, x, top.y + 0.5, top.z - 0.02); });
+  if (opts.roller) { cyl(g, 0.05, 0.45, MAT.pad, 0, seatY + 0.12, 0.62, 'x'); cyl(g, 0.05, 0.45, MAT.pad, 0, seatY - 0.02, 0.72, 'x'); rod(g, V(0, 0.04, 0.68), V(0, seatY + 0.1, 0.66), 0.035, MAT.frame); }
+}
+function smithFrame(g) {
+  [-0.62, 0.62].forEach(x => { box(g, 0.08, 2.3, 0.08, MAT.frame, x, 1.15, -0.1); cyl(g, 0.018, 2.2, MAT.steel, x * 0.92, 1.15, -0.02); box(g, 0.08, 0.06, 1.0, MAT.frame, x, 0.03, 0.1); });
+  box(g, 1.32, 0.08, 0.08, MAT.frame, 0, 2.3, -0.1); box(g, 1.4, 0.02, 1.2, MAT.wood, 0, 0.01, 0.1);
+}
+const flatBench = (g, x = 0, z = 0, alongX = false, h = 0.46) => {
+  box(g, alongX ? 1.15 : 0.3, 0.08, alongX ? 0.3 : 1.15, MAT.pad, x, h, z);
+  [-0.4, 0.4].forEach(o => { const px = alongX ? x + o : x, pz = alongX ? z : z + o; box(g, 0.07, h - 0.04, 0.07, MAT.frame, px, (h - 0.04) / 2, pz); box(g, alongX ? 0.07 : 0.45, 0.04, alongX ? 0.45 : 0.07, MAT.frame, px, 0.02, pz); });
+};
+const seatPost = (g, z = 0.05, h = 0.48) => { box(g, 0.45, 0.09, 0.42, MAT.pad, 0, h, z); box(g, 0.08, h, 0.08, MAT.frame, 0, h / 2, z); };
+Object.assign(BUILD, {
+  incline30(g) { benchAt(g, 32, { uprights: true }); },
+  incline45(g) { benchAt(g, 45); },
+  decline(g) { benchAt(g, -16, { roller: true, seatY: 0.62, uprights: true }); },
+  smith(g) { smithFrame(g); },
+  smithbench(g) { smithFrame(g); flatBench(g, 0, 0.1); },
+  smithseat(g) { smithFrame(g); benchAt(g, 82, { len: 0.7 }); },
+  pbench(g) { flatBench(g, 0, 0); },
+  pbenchBack(g) { flatBench(g, 0, -0.42, true); box(g, 1.6, 0.015, 1.4, MAT.mat, 0, 0.008, 0.2); },
+  hipbench(g) { flatBench(g, 0, -0.55, true, 0.42); box(g, 1.6, 0.015, 1.4, MAT.mat, 0, 0.008, 0.1); },
+  preacher(g) { seatPost(g, 0.02, 0.6); const pad = box(g, 0.55, 0.06, 0.34, MAT.pad, 0, 0.98, 0.42); pad.rotation.x = 0.75; rod(g, V(0, 0.04, 0.5), V(0, 0.9, 0.45), 0.04, MAT.frame); box(g, 0.6, 0.05, 0.9, MAT.frame, 0, 0.03, 0.25); },
+  box(g) { box(g, 0.55, 0.45, 0.45, MAT.wood, 0, 0.225, 0.42); box(g, 0.56, 0.02, 0.46, MAT.acc, 0, 0.452, 0.42); box(g, 1.4, 0.015, 1.6, MAT.mat, 0, 0.008, 0.2); },
+  hyper(g) { const pad = box(g, 0.4, 0.08, 0.32, MAT.pad, 0, 0.86, 0.12); pad.rotation.x = -0.78; rod(g, V(0, 0.05, -0.55), V(0, 0.82, 0.08), 0.045, MAT.frame);
+    cyl(g, 0.05, 0.4, MAT.pad, 0, 0.2, -0.46, 'x'); cyl(g, 0.05, 0.4, MAT.pad, 0, 0.3, -0.36, 'x'); box(g, 0.6, 0.05, 1.3, MAT.frame, 0, 0.03, -0.1); },
+  chestpress(g) { seatPost(g, 0.05, 0.5); box(g, 0.42, 0.85, 0.09, MAT.pad, 0, 1.0, -0.17); box(g, 0.1, 1.9, 0.1, MAT.frame, 0, 0.95, -0.32); box(g, 0.9, 0.06, 0.1, MAT.frame, 0, 1.85, -0.32);
+    [-0.38, 0.38].forEach(x => cyl(g, 0.05, 0.08, MAT.acc, x, 1.7, -0.25, 'x')); box(g, 0.9, 0.05, 1.0, MAT.frame, 0, 0.03, -0.1); stack(g, 0, -0.62, 0.28); },
+  spress(g) { BUILD.shoulder(g, true); box(g, 0.1, 2.0, 0.1, MAT.frame, 0, 1.0, -0.34); box(g, 0.9, 0.06, 0.1, MAT.frame, 0, 1.95, -0.34); [-0.38, 0.38].forEach(x => cyl(g, 0.05, 0.08, MAT.acc, x, 1.88, -0.28, 'x')); stack(g, 0, -0.6, 0.28); },
+  chestrow(g) { seatPost(g, 0.42, 0.5); const p = box(g, 0.4, 0.5, 0.1, MAT.pad, 0, 1.0, 0.08); p.rotation.x = 0.12; rod(g, V(0, 0.04, 0.12), V(0, 0.8, 0.12), 0.045, MAT.frame);
+    box(g, 0.1, 1.7, 0.1, MAT.frame, 0, 0.85, -0.6); box(g, 0.9, 0.05, 1.3, MAT.frame, 0, 0.03, -0.05); box(g, 0.5, 0.04, 0.2, MAT.frame, 0, 0.05, -0.15); },
+  hipmachine(g) { seatPost(g, 0.05, 0.5); const b = box(g, 0.5, 0.75, 0.1, MAT.pad, 0, 0.95, -0.2); b.rotation.x = -0.25; box(g, 0.9, 0.05, 1.1, MAT.frame, 0, 0.03, 0.05);
+    [-0.3, 0.3].forEach(x => box(g, 0.04, 0.04, 0.28, MAT.acc, x, 0.55, 0.1)); box(g, 0.7, 0.06, 0.2, MAT.frame, 0, 0.18, 0.6); stack(g, 0, -0.62, 0.28); },
+  calfseat(g) { seatPost(g, 0.0, 0.5); box(g, 0.5, 0.08, 0.2, MAT.frame, 0, 0.12, 0.52); rod(g, V(0.32, 0.05, 0.1), V(0.32, 0.72, 0.45), 0.035, MAT.frame); box(g, 0.8, 0.05, 1.0, MAT.frame, 0, 0.03, 0.2); },
+  legcurlseat(g) { seatPost(g, 0.0, 0.5); const b = box(g, 0.5, 0.75, 0.1, MAT.pad, 0, 0.95, -0.24); b.rotation.x = -0.2; box(g, 0.45, 0.07, 0.25, MAT.pad, 0, 0.73, 0.25);
+    box(g, 0.9, 0.05, 1.2, MAT.frame, 0, 0.03, 0.1); cyl(g, 0.05, 0.06, MAT.acc, 0.3, 0.56, 0.4, 'x'); stack(g, 0, -0.7, 0.28); },
+  hack(g) { const d = V(0, 0.87, -0.5); rod(g, V(-0.3, 0.1, 0.25), V(-0.3, 0.1, 0.25).addScaledVector(d, 1.9), 0.035, MAT.steel); rod(g, V(0.3, 0.1, 0.25), V(0.3, 0.1, 0.25).addScaledVector(d, 1.9), 0.035, MAT.steel);
+    const pl = box(g, 0.6, 0.05, 0.5, MAT.frame2, 0, 0.12, 0.45); pl.rotation.x = -0.22; box(g, 1.0, 0.05, 1.9, MAT.frame, 0, 0.03, -0.2); },
+  hpress(g) { box(g, 0.45, 0.09, 0.45, MAT.pad, 0, 0.45, 0.0); const b = box(g, 0.45, 0.8, 0.09, MAT.pad, 0, 0.82, -0.35); b.rotation.x = -0.5; box(g, 0.1, 0.4, 0.1, MAT.frame, 0, 0.2, 0);
+    box(g, 0.9, 0.05, 2.0, MAT.frame, 0, 0.03, 0.45); [-0.4, 0.4].forEach(x => cyl(g, 0.03, 1.1, MAT.steel, x, 0.72, 0.95, 'z')); stack(g, 0, 1.45, 0.28); },
+  tbar(g) { BUILD.deadlift(g, true); cyl(g, 0.06, 0.08, MAT.acc, 0, 0.05, -0.95, 'x'); },
+  lowbar(g) { BUILD.rack(g, true); cyl(g, 0.014, 1.5, MAT.steel, 0, 1.0, 0, 'x'); },
+  calfstep(g) { smithFrame(g); box(g, 0.6, 0.08, 0.3, MAT.wood, 0, 0.04, 0.12); },
+  elliptical(g) { box(g, 0.5, 0.1, 1.5, MAT.frame, 0, 0.05, 0.05); cyl(g, 0.22, 0.14, MAT.acc, 0, 0.32, -0.6, 'x', 32); rod(g, V(0, 0.1, -0.55), V(0, 1.25, -0.6), 0.05, MAT.frame);
+    box(g, 0.25, 0.15, 0.05, MAT.screen, 0, 1.3, -0.58, -0.4); },
+  rower(g) { box(g, 0.12, 0.06, 2.2, MAT.steel, 0, 0.3, 0.2); box(g, 0.5, 0.05, 0.2, MAT.frame, 0, 0.03, 1.2); box(g, 0.5, 0.05, 0.2, MAT.frame, 0, 0.03, -0.75);
+    cyl(g, 0.24, 0.18, MAT.plate, 0, 0.5, -0.82, 'x', 32); [-0.1, 0.1].forEach(x => { const fp = box(g, 0.1, 0.03, 0.26, MAT.pad, x, 0.27, -0.52); fp.rotation.x = -1.0; }); rod(g, V(0, 0.32, -0.6), V(0, 0.32, -0.95), 0.05, MAT.frame); },
+  stair(g) { box(g, 0.8, 0.08, 1.2, MAT.frame, 0, 0.04, 0); for (let i = 0; i < 6; i++) box(g, 0.6, 0.04, 0.26, MAT.belt, 0, 0.12 + i * 0.2, -0.1 - i * 0.18);
+    [-0.4, 0.4].forEach(x => { rod(g, V(x, 0.08, 0.35), V(x, 1.3, -0.1), 0.03, MAT.frame2); box(g, 0.04, 0.04, 0.6, MAT.steel, x, 1.25, 0.05); }); },
+  treadmillInc(g) { const t = new THREE.Group(); BUILD.treadmill(t); t.rotation.x = -0.12; t.position.y = 0.06; g.add(t); },
+  ropejump(g) { box(g, 1.4, 0.015, 1.4, MAT.mat, 0, 0.008, 0); },
+});
+
+// ============================================================ PERSONA (maniquí anatómico con cinemática inversa)
 const L = { torso: 0.5, ua: 0.3, fa: 0.3, th: 0.44, sh: 0.46, sw: 0.2, hw: 0.1 };
 function ik(A, T, l1, l2, pole) {
   const d = V().subVectors(T, A); let dist = d.length(); const dir = d.clone().normalize();
@@ -1501,46 +1562,100 @@ function ik(A, T, l1, l2, pole) {
   const end = A.clone().addScaledVector(dir, dist);
   const cosA = (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist), a = Math.acos(Math.min(1, Math.max(-1, cosA)));
   let perp = pole.clone().addScaledVector(dir, -pole.dot(dir)); if (perp.lengthSq() < 1e-6) perp = V(0, 0, 1).cross(dir); perp.normalize();
-  return { mid: A.clone().addScaledVector(dir, l1 * Math.cos(a)).addScaledVector(perp, l1 * Math.sin(a)), end };
+  return { mid: A.clone().addScaledVector(dir, l1 * Math.cos(a)).addScaledVector(perp, l1 * Math.sin(a)), end, perp };
 }
-function makePerson(hi = []) {
-  const g = new THREE.Group(), m = k => (hi.includes(k) ? MAT.hot : (k === 'torso' ? MAT.shirt : MAT.skin));
-  const sph = (r, mat, sx = 1, sy = 1, sz = 1) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), mat); o.scale.set(sx, sy, sz); o.castShadow = true; g.add(o); return o; };
-  const c = (mat) => { const o = new THREE.Mesh(unitCyl, mat); o.castShadow = true; g.add(o); return o; };
+const SKIN = new THREE.MeshPhysicalMaterial({ color: 0xDDE2E9, roughness: 0.42, metalness: 0.02, clearcoat: 0.45, clearcoatRoughness: 0.35, sheen: 0.4, sheenColor: new THREE.Color(0xffffff) });
+const MUSC = new THREE.MeshPhysicalMaterial({ color: 0xCDD4DD, roughness: 0.4, metalness: 0.02, clearcoat: 0.5, clearcoatRoughness: 0.3 });
+const HOT1 = new THREE.MeshPhysicalMaterial({ color: 0xFF6A14, emissive: 0xFF3A00, emissiveIntensity: 0.5, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.25 });
+const HOT2 = new THREE.MeshPhysicalMaterial({ color: 0xFFB27A, emissive: 0x9A3A00, emissiveIntensity: 0.3, roughness: 0.36, clearcoat: 0.6 });
+const SHORTS = new THREE.MeshStandardMaterial({ color: 0x232A34, roughness: 0.72 });
+const SHOE = new THREE.MeshStandardMaterial({ color: 0x15181D, roughness: 0.45, metalness: 0.1 });
+const SOLE = new THREE.MeshStandardMaterial({ color: 0xFF7A1A, roughness: 0.5 });
+const SPH = new THREE.SphereGeometry(1, 32, 22);
+const TAPER = {}; const taper = k => TAPER[k] ||= new THREE.CylinderGeometry(k, 1, 1, 22, 1);
+const SHOEG = new THREE.CapsuleGeometry(1, 1, 6, 16);
+const _m4 = new THREE.Matrix4(), _x = V(), _y = V(), _z = V();
+// Coloca una pieza con su eje Y en «y» y su cara delantera (Z) hacia «z»
+function orient(o, pos, y, z, sx, sy, sz) {
+  _y.copy(y).normalize(); _z.copy(z).addScaledVector(_y, -z.dot(_y)); if (_z.lengthSq() < 1e-8) _z.set(0, 0, 1).cross(_y); _z.normalize(); _x.crossVectors(_y, _z);
+  _m4.makeBasis(_x, _y, _z); o.quaternion.setFromRotationMatrix(_m4); o.position.copy(pos); o.scale.set(sx, sy, sz);
+}
+// grupos antiguos → músculos
+const OLDHI = { torso: ['pecho', 'espalda'], brazos: ['biceps', 'triceps', 'antebrazos'], hombros: ['hombros'], piernas: ['cuadriceps', 'isquios', 'gemelos'], gluteos: ['gluteos'], core: ['abdomen', 'oblicuos'] };
+function makePerson(hi = {}) {
+  if (Array.isArray(hi)) { const o = {}; hi.forEach(k => (OLDHI[k] || [k]).forEach(r => o[r] = 1)); hi = o; }
+  const g = new THREE.Group();
+  const mat = r => (r && hi[r] ? (hi[r] >= 1 ? HOT1 : HOT2) : MUSC);
+  const mk = (geo, m) => { const o = new THREE.Mesh(geo, m); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
+  const two = f => [f(), f()];
   const P = {
-    torso: c(m('torso')), pelvis: sph(0.12, hi.includes('gluteos') ? MAT.hot : MAT.shirt, 1.3, 0.9, 1), chest: sph(0.14, m('torso'), 1.4, 1, 0.85),
-    neck: c(MAT.skin), head: sph(0.105, MAT.skin, 1, 1.12, 1),
-    sh: [sph(0.07, m('hombros')), sph(0.07, m('hombros'))], ua: [c(m('brazos')), c(m('brazos'))], el: [sph(0.045, MAT.skin), sph(0.045, MAT.skin)],
-    fa: [c(m('brazos')), c(m('brazos'))], hd: [sph(0.045, MAT.skin), sph(0.045, MAT.skin)],
-    hp: [sph(0.08, m('piernas')), sph(0.08, m('piernas'))], th: [c(m('piernas')), c(m('piernas'))], kn: [sph(0.062, MAT.skin), sph(0.062, MAT.skin)],
-    sn: [c(m('piernas')), c(m('piernas'))], ft: [new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.06, 0.22), MAT.shirt), new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.06, 0.22), MAT.shirt)],
+    pelvis: mk(SPH, SHORTS), waist: mk(SPH, SKIN), rib: mk(SPH, SKIN), neck: mk(taper(0.85), SKIN), head: mk(SPH, SKIN), jaw: mk(SPH, SKIN),
+    pec: two(() => mk(SPH, mat('pecho'))), abs: mk(SPH, mat('abdomen')), obl: two(() => mk(SPH, mat('oblicuos'))), lat: two(() => mk(SPH, mat('espalda'))),
+    trap: mk(SPH, mat('trapecio')), lum: mk(SPH, mat('lumbar')), glu: two(() => mk(SPH, hi.gluteos ? mat('gluteos') : SHORTS)),
+    delt: two(() => mk(SPH, mat('hombros'))), ua: two(() => mk(taper(0.8), SKIN)), bic: two(() => mk(SPH, mat('biceps'))), tri: two(() => mk(SPH, mat('triceps'))),
+    el: two(() => mk(SPH, SKIN)), fa: two(() => mk(taper(0.68), mat('antebrazos'))), hd: two(() => mk(SPH, SKIN)),
+    hp: two(() => mk(SPH, SHORTS)), th: two(() => mk(taper(0.68), SKIN)), quad: two(() => mk(SPH, mat('cuadriceps'))), ham: two(() => mk(SPH, mat('isquios'))),
+    kn: two(() => mk(SPH, SKIN)), sn: two(() => mk(taper(0.62), SKIN)), calf: two(() => mk(SPH, mat('gemelos'))),
+    ft: two(() => mk(SHOEG, SHOE)), sole: two(() => mk(SHOEG, SOLE)),
   };
-  P.ft.forEach(f => { f.castShadow = true; g.add(f); });
   return { g, P };
 }
+function perpTo(v, axis) { const o = v.clone().addScaledVector(axis, -v.dot(axis)); return o.lengthSq() > 1e-6 ? o.normalize() : null; }
 function applyPose(person, s) {
   const P = person.P, up = s.up.clone().normalize();
-  let fwd = s.fwd.clone().addScaledVector(up, -s.fwd.dot(up)).normalize(), side = V().crossVectors(up, fwd).normalize(); // side = izquierda del cuerpo
+  const fwd = s.fwd.clone().addScaledVector(up, -s.fwd.dot(up)).normalize(), side = V().crossVectors(up, fwd).normalize(); // side = izquierda del cuerpo
   const pel = s.P, C = pel.clone().addScaledVector(up, L.torso);
-  place(P.torso, pel, C, 0.11); P.pelvis.position.copy(pel); P.chest.position.copy(C).addScaledVector(up, -0.1);
-  P.pelvis.quaternion.setFromUnitVectors(YAX, up); P.chest.quaternion.setFromUnitVectors(YAX, up);
-  const nk = C.clone().addScaledVector(up, 0.12); place(P.neck, C, nk, 0.045);
-  P.head.position.copy(C).addScaledVector(up, 0.23).addScaledVector(fwd, 0.015); P.head.quaternion.setFromUnitVectors(YAX, up);
-  [1, -1].forEach((sgn, i) => {
-    const S = C.clone().addScaledVector(side, sgn * L.sw).addScaledVector(up, -0.03);
-    const H = s.hands?.[i] || S.clone().addScaledVector(up, -0.58).addScaledVector(side, sgn * 0.06);
-    const ep = s.ePole?.[i] || V().copy(fwd).multiplyScalar(-1).addScaledVector(side, sgn * 0.3);
-    const a = ik(S, H, L.ua, L.fa, ep);
-    P.sh[i].position.copy(S); place(P.ua[i], S, a.mid, 0.048); P.el[i].position.copy(a.mid); place(P.fa[i], a.mid, a.end, 0.04); P.hd[i].position.copy(a.end);
-    const Hp = pel.clone().addScaledVector(side, sgn * L.hw).addScaledVector(up, -0.04);
+  const B = (o, base, sd, u, f, sx, sy, sz) => orient(o, base.clone().addScaledVector(side, sd).addScaledVector(up, u).addScaledVector(fwd, f), up, fwd, sx, sy, sz);
+  B(P.pelvis, pel, 0, 0, 0, 0.165, 0.11, 0.115);
+  B(P.waist, pel, 0, 0.2, 0.005, 0.135, 0.17, 0.1);
+  B(P.rib, C, 0, -0.11, 0, 0.165, 0.17, 0.112);
+  B(P.abs, pel, 0, 0.21, 0.078, 0.07, 0.13, 0.035);
+  B(P.trap, C, 0, 0.0, -0.055, 0.12, 0.075, 0.05);
+  B(P.lum, pel, 0, 0.19, -0.08, 0.065, 0.11, 0.035);
+  [1, -1].forEach((sg, i) => {
+    B(P.pec[i], C, sg * 0.075, -0.1, 0.075, 0.08, 0.065, 0.045);
+    B(P.obl[i], pel, sg * 0.105, 0.2, 0.025, 0.04, 0.11, 0.07);
+    B(P.lat[i], C, sg * 0.11, -0.17, -0.055, 0.065, 0.135, 0.06);
+    B(P.glu[i], pel, sg * 0.065, -0.03, -0.07, 0.078, 0.085, 0.065);
+  });
+  const nk = C.clone().addScaledVector(up, 0.12); place(P.neck, C, nk, 0.048);
+  const hc = C.clone().addScaledVector(up, 0.235).addScaledVector(fwd, 0.015);
+  orient(P.head, hc, up, fwd, 0.095, 0.11, 0.1); orient(P.jaw, hc.clone().addScaledVector(up, -0.05).addScaledVector(fwd, 0.03), up, fwd, 0.07, 0.06, 0.07);
+  const out = { hands: [], feet: [], knees: [], elbows: [], C, up, fwd, side };
+  [1, -1].forEach((sg, i) => {
+    // brazo
+    const S = C.clone().addScaledVector(side, sg * L.sw).addScaledVector(up, -0.03);
+    const H = s.hands?.[i] || S.clone().addScaledVector(up, -0.58).addScaledVector(side, sg * 0.06);
+    const ep = s.ePole?.[i] || V().copy(fwd).multiplyScalar(-1).addScaledVector(side, sg * 0.3);
+    const a = ik(S, H, L.ua, L.fa, ep), uaAx = V().subVectors(a.mid, S).normalize(), faAx = V().subVectors(a.end, a.mid).normalize();
+    const bicF = perpTo(faAx, uaAx) || perpTo(a.perp.clone().negate(), uaAx) || fwd;
+    orient(P.delt[i], S.clone().addScaledVector(side, sg * 0.018).addScaledVector(up, 0.005), up, fwd, 0.072, 0.075, 0.075);
+    place(P.ua[i], S, a.mid, 0.047);
+    orient(P.bic[i], S.clone().addScaledVector(uaAx, 0.16).addScaledVector(bicF, 0.026), uaAx, bicF, 0.036, 0.095, 0.034);
+    orient(P.tri[i], S.clone().addScaledVector(uaAx, 0.14).addScaledVector(bicF, -0.028), uaAx, bicF, 0.04, 0.11, 0.035);
+    orient(P.el[i], a.mid, uaAx, bicF, 0.037, 0.037, 0.037);
+    place(P.fa[i], a.mid, a.end, 0.04);
+    orient(P.hd[i], a.end.clone().addScaledVector(faAx, 0.04), faAx, bicF, 0.03, 0.055, 0.042);
+    // pierna
+    const Hp = pel.clone().addScaledVector(side, sg * L.hw).addScaledVector(up, -0.04);
     const F = s.feet?.[i] || Hp.clone().addScaledVector(up, -0.88);
     const kp = s.kPole?.[i] || fwd.clone();
-    const l = ik(Hp, F, L.th, L.sh, kp);
-    P.hp[i].position.copy(Hp); place(P.th[i], Hp, l.mid, 0.07); P.kn[i].position.copy(l.mid); place(P.sn[i], l.mid, l.end, 0.052);
-    const fd = (s.footDir || fwd).clone(); P.ft[i].position.copy(l.end).addScaledVector(fd, 0.06);
-    P.ft[i].quaternion.setFromUnitVectors(V(0, 0, 1), fd.normalize());
+    const l = ik(Hp, F, L.th, L.sh, kp), thAx = V().subVectors(l.mid, Hp).normalize(), snAx = V().subVectors(l.end, l.mid).normalize();
+    const quadF = (perpTo(snAx, thAx)?.negate()) || perpTo(l.perp, thAx) || fwd;
+    const fd = (s.footDir || fwd).clone().normalize(), calfB = perpTo(fd.clone().negate(), snAx) || quadF.clone().negate();
+    orient(P.hp[i], Hp, thAx, quadF, 0.085, 0.085, 0.085);
+    place(P.th[i], Hp, l.mid, 0.074);
+    orient(P.quad[i], Hp.clone().addScaledVector(thAx, 0.21).addScaledVector(quadF, 0.038), thAx, quadF, 0.064, 0.17, 0.05);
+    orient(P.ham[i], Hp.clone().addScaledVector(thAx, 0.22).addScaledVector(quadF, -0.035), thAx, quadF, 0.058, 0.16, 0.045);
+    orient(P.kn[i], l.mid, thAx, quadF, 0.052, 0.052, 0.052);
+    place(P.sn[i], l.mid, l.end, 0.05);
+    orient(P.calf[i], l.mid.clone().addScaledVector(snAx, 0.15).addScaledVector(calfB, 0.03), snAx, calfB, 0.045, 0.1, 0.042);
+    const fc = l.end.clone().addScaledVector(fd, 0.065).addScaledVector(snAx, 0.015);
+    orient(P.ft[i], fc, fd, snAx.clone().negate(), 0.045, 0.075, 0.04);
+    orient(P.sole[i], fc.clone().addScaledVector(snAx, 0.03), fd, snAx.clone().negate(), 0.047, 0.077, 0.014);
+    out.hands.push(a.end.clone()); out.feet.push(F.clone()); out.knees.push(l.mid.clone()); out.elbows.push(a.mid.clone());
   });
-  return { hands: [P.hd[0].position.clone(), P.hd[1].position.clone()], feet: [P.ft[0].position.clone(), P.ft[1].position.clone()], C, up, fwd, side };
+  return out;
 }
 
 // ============================================================ ANIMACIONES (p: 0 → 1 → 0, t: tiempo)
@@ -1620,48 +1735,282 @@ const ANIM = {
   bici: { eq: 'bike', hi: ['piernas'], cyc: 1.1, f: (p, t) => { const th = t * Math.PI * 2 / 1.1, c = V(0, 0.35, -0.05), ped = (s, ph) => c.clone().add(V(s * 0.13, Math.sin(ph) * 0.17, -Math.cos(ph) * 0.17));
     return { P: V(0, 1.0, 0.32), up: N(0, 1, -0.4), fwd: V(0, 0, -1), hands: [V(0.2, 1.11, -0.36), V(-0.2, 1.11, -0.36)], ePole: [V(0.6, -0.5, 0.4), V(-0.6, -0.5, 0.4)], feet: [ped(1, th), ped(-1, th + Math.PI)], kPole: [V(0, 0.3, -1), V(0, 0.3, -1)], footDir: V(0, 0, -1) }; } },
 };
+// ============================================================ ANIMACIONES PROPIAS DE CADA EJERCICIO NUEVO
+const EP = (x, y, z) => [V(x, y, z), V(-x, y, z)];
+const FT = (x, y, z) => [V(x, y, z), V(-x, y, z)];
+function frameOf(P, up0, fwd0) { const up = up0.clone().normalize(), fwd = fwd0.clone().addScaledVector(up, -fwd0.dot(up)).normalize(), side = V().crossVectors(up, fwd).normalize(), C = P.clone().addScaledVector(up, L.torso);
+  return { up, fwd, side, C, S: [1, -1].map(sg => C.clone().addScaledVector(side, sg * L.sw).addScaledVector(up, -0.03)) }; }
+const faceZ = up => V(0, -up.z, up.y);   // cara hacia +z (o hacia arriba si está tumbado con la cabeza en -z)
+const faceNZ = up => V(0, up.z, -up.y);  // cara hacia -z
+const rotA = (v, axis, a) => v.clone().applyAxisAngle(axis.clone().normalize(), a);
+const arc = (base, a, b, ang, len) => base.clone().addScaledVector(a, Math.cos(ang) * len).addScaledVector(b, Math.sin(ang) * len);
+function kf(ps, x) { const i = Math.min(ps.length - 2, Math.max(0, Math.floor(x))), f = Math.min(1, x - i), e = 0.5 - 0.5 * Math.cos(Math.PI * f), a = ps[i], b = ps[i + 1];
+  const M = (u, v) => (u && v ? lv(u, v, e) : (u || v)), M2 = (u, v) => (u && v ? [0, 1].map(k => lv(u[k], v[k], e)) : (u || v));
+  return { P: M(a.P, b.P), up: M(a.up, b.up).normalize(), fwd: M(a.fwd, b.fwd).normalize(), hands: M2(a.hands, b.hands), feet: M2(a.feet, b.feet), ePole: M2(a.ePole, b.ePole), kPole: M2(a.kPole, b.kPole), footDir: M(a.footDir, b.footDir), prop: b.prop || a.prop }; }
+const inc = (deg) => { const a = deg * Math.PI / 180, up = V(0, Math.sin(a), -Math.cos(a)); return { up, fwd: V(0, Math.cos(a), Math.sin(a)) }; };
+const seated = (z = 0.05, y = 0.58, lean = -0.06) => ({ P: V(0, y, z), up: N(0, 1, lean), fwd: V(0, 0, 1) });
+const standF = (z = 0, lean = 0) => ({ P: V(0, 0.94, z), up: N(0, 1, lean), fwd: V(0, 0, 1) });
+const curlArm = (S, s, q, fz = 1, a0 = 0.15, a1 = 2.3) => { const E = S.clone().add(V(s * 0.01, -0.29, 0.03 * fz)), a = lerp(a0, a1, q); return E.add(V(0, -Math.cos(a), Math.sin(a) * fz).multiplyScalar(0.29)); };
 
-// ---------- props animados ----------
+Object.assign(ANIM, {
+  // ---------------- PECHO ----------------
+  banca_inclinada: { eq: 'incline30', f: p => { const { up, fwd } = inc(32), P = V(0, 0.6, 0.3), fr = frameOf(P, up, fwd), low = fr.C.clone().addScaledVector(up, -0.09).addScaledVector(fwd, 0.1), bar = lv(low.clone().add(V(0, 0.5, -0.02)), low, p);
+    return { P, up, fwd, hands: pair(bar, 0.3), ePole: EP(1, -0.5, -0.1), feet: FT(0.28, 0.05, 0.68), kPole: EP(0.3, 1, 0.2), prop: { k: 'bar', c: bar } }; } },
+  banca_declinada: { eq: 'decline', f: p => { const { up, fwd } = inc(-16), P = V(0, 0.74, 0.3), fr = frameOf(P, up, fwd), low = fr.C.clone().addScaledVector(fwd, 0.1).addScaledVector(up, -0.1), bar = lv(low.clone().add(V(0, 0.5, 0)), low, p);
+    return { P, up, fwd, hands: pair(bar, 0.3), ePole: EP(1, -0.5, 0.1), feet: FT(0.12, 0.6, 0.8), kPole: EP(0.1, 1, 0.4), footDir: N(0, -0.3, 1), prop: { k: 'bar', c: bar } }; } },
+  inclinado_mancuernas: { eq: 'incline30', f: p => { const { up, fwd } = inc(32), P = V(0, 0.6, 0.3), fr = frameOf(P, up, fwd), low = fr.C.clone().addScaledVector(up, -0.08).addScaledVector(fwd, 0.08), top = low.clone().add(V(0, 0.48, -0.03));
+    const c = lv(top, low, p), x = lerp(0.12, 0.32, p);
+    return { P, up, fwd, hands: [c.clone().add(V(x, 0, 0)), c.clone().add(V(-x, 0, 0))], ePole: EP(1, -0.5, -0.1), feet: FT(0.28, 0.05, 0.68), kPole: EP(0.3, 1, 0.2), prop: { k: 'db' } }; } },
+  aperturas: { eq: 'pbench', f: p => { const a = lerp(0.15, 1.3, p), h = s => V(s * (0.2 + Math.sin(a) * 0.54), 0.6 + Math.cos(a) * 0.54, -0.17);
+    return { P: V(0, 0.6, 0.3), ...SUP, hands: [h(1), h(-1)], ePole: EP(0.3, -1, 0), feet: FT(0.3, 0.05, 0.62), kPole: EP(0.3, 1, 0), prop: { k: 'db' } }; } },
+  smith_banca: { eq: 'smithbench', f: p => { const bar = V(0, lerp(1.17, 0.8, p), -0.12);
+    return { P: V(0, 0.6, 0.38), ...SUP, hands: pair(bar, 0.3), ePole: EP(1, -0.6, 0), feet: FT(0.3, 0.05, 0.7), kPole: EP(0.3, 1, 0), prop: { k: 'bar', c: bar } }; } },
+  press_maquina: { eq: 'chestpress', f: p => { const z = lerp(0.2, 0.62, p), hs = [V(0.24, 1.08, z), V(-0.24, 1.08, z)];
+    return { ...seated(0.05, 0.6), hands: hs, ePole: EP(1, -0.3, -0.4), feet: FT(0.2, 0.05, 0.5), kPole: EP(0.2, 1, 1),
+      prop: [{ k: 'line', a: V(0.38, 1.7, -0.25), b: hs[0], r: 0.025, m: 'steel' }, { k: 'line', a: V(-0.38, 1.7, -0.25), b: hs[1], r: 0.025, m: 'steel' }, { k: 'grip', c: hs[0] }, { k: 'grip', c: hs[1] }] }; } },
+  cruce_bajo: { eq: 'cable', f: p => { const h = s => V(s * lerp(0.55, 0.1, p), lerp(0.78, 1.36, p), lerp(0.08, 0.45, p));
+    return { ...standF(0.15, 0.08), hands: [h(1), h(-1)], ePole: EP(0.4, -0.6, -1), feet: [V(0.15, 0.05, 0.3), V(-0.15, 0.05, 0.02)], prop: { k: 'cables', from: [V(0.8, 0.2, -0.55), V(-0.8, 0.2, -0.55)] } }; } },
+  flexiones: { eq: 'mat', f: p => { const ph = lerp(0.36, 0.1, p), up = V(0, Math.sin(ph), Math.cos(ph)), F = V(0, 0.07, -0.95), P = F.clone().addScaledVector(up, 0.92);
+    return { P, up, fwd: V(0, -Math.cos(ph), Math.sin(ph)), hands: FT(0.22, 0.04, 0.44), ePole: EP(1, 0.4, -0.6), feet: FT(0.1, 0.07, -0.95), kPole: EP(0, -1, 0), footDir: N(0, -1, 0.15) }; } },
+  pullover: { eq: 'pbench', f: p => { const a = lerp(0.1, 1.55, p), h = V(0, 0.6 + Math.cos(a) * 0.54, -0.17 - Math.sin(a) * 0.54);
+    return { P: V(0, 0.6, 0.3), ...SUP, hands: pair(h, 0.05), ePole: EP(1, 0, 0.2), feet: FT(0.3, 0.05, 0.62), kPole: EP(0.3, 1, 0), prop: { k: 'db1', c: h.clone().add(V(0, 0.04, 0)), vertical: true } }; } },
+  fondos_pecho: { eq: 'tower', f: p => { const P = V(0, lerp(1.33, 1.02, p), lerp(0.22, 0.3, p)), up = N(0, 1, 0.5);
+    return { P, up, fwd: V(0, 0, 1), hands: [V(0.28, 1.27, 0.13), V(-0.28, 1.27, 0.13)], ePole: EP(0.4, 0, -1), feet: [P.clone().add(V(0.05, -0.55, -0.48)), P.clone().add(V(-0.05, -0.58, -0.45))], kPole: EP(0, 0, 1) }; } },
+  // ---------------- ESPALDA ----------------
+  jalon_estrecho: { eq: 'lat', f: p => { const h = V(0, lerp(1.64, 1.15, p), lerp(0.36, 0.25, p));
+    return { P: V(0, 0.58, 0.4), up: N(0, 1, lerp(0.1, 0.25, p)), fwd: V(0, 0, -1), hands: pair(h, 0.07), ePole: EP(0.4, -0.5, -0.2), feet: FT(0.15, 0.05, -0.1), kPole: EP(0, 1, -1), footDir: V(0, 0, -1), prop: { k: 'cable', from: V(0, 2.27, 0.38), kind: 'v' } }; } },
+  jalon_supino: { eq: 'lat', f: p => { const bar = V(0, lerp(1.64, 1.2, p), lerp(0.36, 0.26, p));
+    return { P: V(0, 0.58, 0.4), up: N(0, 1, lerp(0.1, 0.2, p)), fwd: V(0, 0, -1), hands: pair(bar, 0.2), ePole: EP(0.4, -0.4, -1), feet: FT(0.15, 0.05, -0.1), kPole: EP(0, 1, -1), footDir: V(0, 0, -1), prop: { k: 'cable', from: V(0, 2.27, 0.38), c: bar, kind: 'lat' } }; } },
+  remo_mancuerna: { eq: 'pbench', f: p => { const up = N(0.05, 0.2, 1), fwd = V(0, -1, 0.2), P = V(0.06, 0.9, -0.28), fr = frameOf(P, up, fwd), S = fr.S[1];
+    const h = V(S.x - 0.03, lerp(S.y - 0.56, S.y - 0.15, p), lerp(S.z, S.z - 0.18, p));
+    return { P, up, fwd, hands: [V(0.04, 0.5, 0.3), h], ePole: [V(0.4, 0, 0.3), V(-0.3, 1, -0.6)], feet: [V(0.05, 0.5, -0.66), V(-0.28, 0.05, -0.2)], kPole: [V(0, -1, 0), V(-0.2, 0, 1)], footDir: V(0, 0, 1), prop: { k: 'db', which: [1] } }; } },
+  remo_maquina: { eq: 'chestrow', f: p => { const z = lerp(-0.42, -0.06, p), hs = [V(0.22, 1.02, z), V(-0.22, 1.02, z)];
+    return { P: V(0, 0.6, 0.45), up: N(0, 1, -0.12), fwd: V(0, 0, -1), hands: hs, ePole: EP(0.7, -0.2, 1), feet: FT(0.18, 0.06, -0.12), kPole: EP(0, 1, -1), footDir: V(0, 0, -1),
+      prop: [{ k: 'line', a: V(0.22, 1.55, -0.6), b: hs[0], r: 0.025, m: 'steel' }, { k: 'line', a: V(-0.22, 1.55, -0.6), b: hs[1], r: 0.025, m: 'steel' }, { k: 'grip', c: hs[0] }, { k: 'grip', c: hs[1] }] }; } },
+  remo_t: { eq: 'tbar', f: p => { const P = V(0, 0.8, -0.16), up = N(0, 0.6, 0.8), fr = frameOf(P, up, faceZ(up)), c = V(0, lerp(fr.C.y - 0.57, fr.C.y - 0.28, p), lerp(fr.C.z + 0.05, fr.C.z - 0.08, p));
+    return { P, up, fwd: faceZ(up), hands: pair(c, 0.07), ePole: EP(0.3, 0.6, -1), feet: FT(0.2, 0.05, 0.0), kPole: EP(0.3, 0, 1), prop: { k: 'tbar', pivot: V(0, 0.06, -0.95), c } }; } },
+  remo_pendlay: { eq: 'deadlift', f: p => { const P = V(0, 0.74, -0.2), up = N(0, 0.25, 0.97), fr = frameOf(P, up, faceZ(up)), bar = V(0, lerp(0.225, fr.C.y - 0.16, p), lerp(fr.C.z + 0.02, fr.C.z - 0.04, p));
+    return { P, up, fwd: faceZ(up), hands: pair(bar, 0.27), ePole: EP(0.5, 0.6, -1), feet: FT(0.15, 0.05, 0.05), kPole: EP(0.2, 0, 1), prop: { k: 'bar', c: bar } }; } },
+  pullover_polea: { eq: 'cable', f: p => { const st = { P: V(0, 0.92, 0.3), up: N(0, 1, -0.3), fwd: V(0, 0, -1) }, fr = frameOf(st.P, st.up, st.fwd), Sc = lv(fr.S[0], fr.S[1], 0.5), a = lerp(0.55, 2.7, p), h = arc(Sc, V(0, 1, 0), V(0, 0, -1), a, 0.58);
+    return { ...st, hands: pair(h, 0.22), ePole: EP(0.3, -0.2, 1), feet: FT(0.15, 0.05, 0.36), kPole: EP(0, 0, -1), footDir: V(0, 0, -1), prop: { k: 'cable', from: V(0, 2.18, -0.55), kind: 'bar' } }; } },
+  dominadas_supinas: { eq: 'tower', f: p => { const P = V(0, lerp(1.12, 1.52, p), -0.26);
+    return { P, up: UP, fwd: V(0, 0, 1), hands: [V(0.17, 2.22, -0.3), V(-0.17, 2.22, -0.3)], ePole: EP(0.3, -0.3, 1), feet: [P.clone().add(V(0.08, -0.8, -0.2)), P.clone().add(V(-0.08, -0.8, -0.2))], kPole: EP(0, 0, 1) }; } },
+  remo_invertido: { eq: 'lowbar', f: p => { const ph = lerp(0.3, 0.52, p), up = V(0, Math.sin(ph), -Math.cos(ph)), F = V(0, 0.06, 1.25), P = F.clone().addScaledVector(up, 0.93);
+    return { P, up, fwd: faceZ(up), hands: [V(0.3, 1.0, 0), V(-0.3, 1.0, 0)], ePole: EP(1, -0.6, 0.3), feet: FT(0.1, 0.06, 1.25), kPole: EP(0, 1, 0), footDir: N(0, 1, 0.3) }; } },
+  face_pull: { eq: 'cable', f: p => { const h = s => V(s * lerp(0.06, 0.26, p), lerp(1.55, 1.64, p), lerp(-0.1, 0.24, p));
+    return { ...standF(0.32, -0.05), fwd: V(0, 0, -1), up: N(0, 1, 0.06), hands: [h(1), h(-1)], ePole: EP(1, 0.7, 0.3), feet: [V(0.15, 0.05, 0.25), V(-0.15, 0.05, 0.45)], footDir: V(0, 0, -1), kPole: EP(0, 0, -1), prop: { k: 'cable', from: V(0, 1.7, -0.55) } }; } },
+  hiperextensiones: { eq: 'hyper', f: p => { const q = 1 - p, up = N(0, lerp(0.72, -0.55, q), lerp(0.7, 0.84, q)), fwd = V(0, -up.z, up.y), P = V(0, 0.84, 0.12), fr = frameOf(P, up, fwd);
+    const hc = fr.C.clone().addScaledVector(up, -0.12).addScaledVector(fwd, 0.13);
+    return { P, up, fwd, hands: [hc.clone().addScaledVector(fr.side, 0.07), hc.clone().addScaledVector(fr.side, -0.07)], ePole: EP(1, 0, 0), feet: FT(0.1, 0.2, -0.5), kPole: EP(0, -0.7, 0.7), footDir: N(0, -0.6, 0.8) }; } },
+  encogimientos: { eq: 'deadlift', f: p => { const P = V(0, lerp(0.92, 0.97, p), 0.02), bar = V(0, P.y + 0.5 - 0.6, 0.12);
+    return { P, up: UP, fwd: V(0, 0, 1), hands: pair(bar, 0.26), feet: FT(0.15, 0.05, 0.04), kPole: EP(0, 0, 1), prop: { k: 'bar', c: bar } }; } },
+  // ---------------- PIERNA ----------------
+  sentadilla_frontal: { eq: 'rack', f: p => { const P = V(0, lerp(0.94, 0.56, p), lerp(0, -0.12, p)), up = N(0, 1, lerp(0, 0.28, p)), fr = frameOf(P, up, V(0, 0, 1)), bar = fr.C.clone().addScaledVector(fr.fwd, 0.11).addScaledVector(up, 0.02);
+    return { P, up, fwd: V(0, 0, 1), hands: pair(bar, 0.2), ePole: EP(0.3, 0.3, 1), feet: FT(0.17, 0.05, 0.08), kPole: EP(0.35, 0, 1), prop: { k: 'bar', c: bar } }; } },
+  hack: { eq: 'hack', f: p => { const d = V(0, 0.87, -0.5), s = lerp(0.42, 0, p), P = V(0, 0.52, 0.1).addScaledVector(d, s), fwd = V(0, 0.5, 0.87), fr = frameOf(P, d, fwd);
+    const hs = [1, -1].map(sg => fr.C.clone().addScaledVector(fr.side, sg * 0.28).addScaledVector(d, 0.06).addScaledVector(fwd, 0.06));
+    return { P, up: d, fwd, hands: hs, ePole: EP(0.6, -1, 0), feet: FT(0.17, 0.17, 0.42), kPole: EP(0.3, 0, 1), footDir: N(0, 0.2, 1), prop: { k: 'pad', c: fr.C.clone().addScaledVector(d, -0.18).addScaledVector(fwd, -0.13), s: [0.5, 0.75, 0.08], rx: -1.05, m: 'acc' } }; } },
+  smith_sentadilla: { eq: 'smith', f: p => { const P = V(0, lerp(0.94, 0.56, p), lerp(0.1, -0.1, p)), up = N(0, 1, lerp(0, 0.45, p)), C = P.clone().addScaledVector(up, L.torso), bar = V(0, C.y + 0.03, -0.02);
+    return { P, up, fwd: V(0, 0, 1), hands: pair(bar, 0.4), ePole: EP(0.3, -1, -1), feet: FT(0.17, 0.05, 0.2), kPole: EP(0.35, 0, 1), footDir: V(0, 0, 1), prop: { k: 'bar', c: bar } }; } },
+  bulgara: { eq: 'pbenchBack', f: p => { const P = V(0, lerp(0.9, 0.56, p), lerp(0.05, 0.02, p)), up = N(0, 1, lerp(0.02, 0.15, p)), fr = frameOf(P, up, V(0, 0, 1));
+    return { P, up, fwd: V(0, 0, 1), hands: fr.S.map((S, i) => S.clone().add(V((i ? -1 : 1) * 0.05, -0.58, 0))), feet: [V(0.12, 0.05, 0.48), V(-0.12, 0.5, -0.45)], kPole: [V(0, 0, 1), V(0, -1, 0.2)], footDir: V(0, 0, 1), prop: { k: 'db' } }; } },
+  goblet: { eq: 'mat', f: p => { const P = V(0, lerp(0.94, 0.52, p), lerp(0.05, -0.12, p)), up = N(0, 1, lerp(0, 0.35, p)), fr = frameOf(P, up, V(0, 0, 1)), c = fr.C.clone().addScaledVector(fr.fwd, 0.16).addScaledVector(up, -0.15);
+    return { P, up, fwd: V(0, 0, 1), hands: pair(c, 0.06), ePole: EP(0.3, -1, 0.3), feet: FT(0.22, 0.05, 0.12), kPole: EP(0.45, 0, 1), footDir: N(0.15, 0, 1), prop: { k: 'db1', c: c.clone().add(V(0, -0.05, 0.02)), vertical: true } }; } },
+  hip_thrust: { eq: 'hipbench', f: p => { const P = lv(V(0, 0.24, -0.06), V(0, 0.56, 0.06), p), Ct = V(0, 0.52, -0.48), up = Ct.clone().sub(P).normalize(), fwd = V(0, -up.z, up.y), bar = P.clone().addScaledVector(fwd, 0.13);
+    return { P, up, fwd, hands: pair(bar, 0.36), ePole: EP(1, 0, 0), feet: FT(0.2, 0.05, 0.46), kPole: EP(0.3, 1, 0.5), footDir: V(0, 0, 1), prop: { k: 'bar', c: bar } }; } },
+  puente_gluteo: { eq: 'mat', f: p => { const P = lv(V(0, 0.12, -0.04), V(0, 0.36, 0.04), p), Ct = V(0, 0.12, -0.5), up = Ct.clone().sub(P).normalize(), fwd = V(0, -up.z, up.y);
+    return { P, up, fwd, hands: FT(0.3, 0.04, -0.12), ePole: EP(1, 0.2, 0), feet: FT(0.15, 0.05, 0.36), kPole: EP(0.2, 1, 0.3), footDir: V(0, 0, 1) }; } },
+  patada_gluteo: { eq: 'cable', f: p => { const st = { P: V(0, 0.92, 0.25), up: N(0, 1, -0.22), fwd: V(0, 0, -1) }, f1 = lv(V(-0.12, 0.08, 0.32), V(-0.12, 0.5, 0.82), p);
+    return { ...st, hands: [V(0.22, 1.15, -0.2), V(-0.22, 1.15, -0.2)], ePole: EP(0.5, -0.5, 0.5), feet: [V(0.12, 0.05, 0.22), f1], kPole: [V(0, 0, -1), V(0, -0.3, -1)], footDir: V(0, 0, -1), prop: [{ k: 'line', a: V(0, 0.15, -0.55), b: f1, r: 0.006 }] }; } },
+  abductores: { eq: 'hipmachine', f: p => { const x = lerp(0.14, 0.4, p), fs = [V(x, 0.2, 0.55), V(-x, 0.2, 0.55)];
+    return { P: V(0, 0.6, 0.05), up: N(0, 1, -0.18), fwd: V(0, 0, 1), hands: FT(0.3, 0.56, 0.12), ePole: EP(1, 0, -0.3), feet: fs, kPole: [V(0.4, 1, 0.3), V(-0.4, 1, 0.3)], prop: [{ k: 'pad', c: V(x + 0.07, 0.55, 0.34), s: [0.05, 0.22, 0.32], m: 'acc' }, { k: 'pad', c: V(-x - 0.07, 0.55, 0.34), s: [0.05, 0.22, 0.32], m: 'acc' }] }; } },
+  aductores: { eq: 'hipmachine', f: p => { const x = lerp(0.4, 0.12, p), fs = [V(x, 0.2, 0.55), V(-x, 0.2, 0.55)];
+    return { P: V(0, 0.6, 0.05), up: N(0, 1, -0.18), fwd: V(0, 0, 1), hands: FT(0.3, 0.56, 0.12), ePole: EP(1, 0, -0.3), feet: fs, kPole: [V(0.4, 1, 0.3), V(-0.4, 1, 0.3)], prop: [{ k: 'pad', c: V(x - 0.07, 0.55, 0.34), s: [0.05, 0.22, 0.32], m: 'acc' }, { k: 'pad', c: V(-x + 0.07, 0.55, 0.34), s: [0.05, 0.22, 0.32], m: 'acc' }] }; } },
+  gemelos_pie: { eq: 'calfstep', f: p => { const fy = lerp(0.1, 0.18, p), P = V(0, fy + 0.89, 0.06), fr = frameOf(P, UP, V(0, 0, 1)), bar = fr.C.clone().add(V(0, 0.03, -0.08));
+    return { P, up: UP, fwd: V(0, 0, 1), hands: pair(bar, 0.4), ePole: EP(0.3, -1, -1), feet: FT(0.15, fy, 0.07), kPole: EP(0, 0, 1), footDir: N(0, -lerp(0.05, 0.75, p), 1), prop: { k: 'bar', c: bar } }; } },
+  gemelos_sentado: { eq: 'calfseat', f: p => { const fy = lerp(0.2, 0.28, p), fs = FT(0.12, fy, 0.5);
+    return { P: V(0, 0.6, 0.0), up: N(0, 1, -0.05), fwd: V(0, 0, 1), hands: FT(0.2, 0.75, 0.42), ePole: EP(0.6, -0.5, -0.3), feet: fs, kPole: EP(0, 1, 0.2), footDir: N(0, -lerp(0.1, 0.7, p), 1),
+      prop: { k: 'pad', c: V(0, fy + 0.56, 0.42), s: [0.5, 0.07, 0.18], m: 'pad' } }; } },
+  gemelos_prensa: { eq: 'legpress', f: p => { const F = LP.bent.clone().addScaledVector(LP.s, lerp(0.38, 0.45, p));
+    return { P: V(0, 0.56, 0.62), up: N(0, 0.55, 0.5), fwd: N(0, 0.5, -0.55), hands: [V(0.33, 0.55, 0.58), V(-0.33, 0.55, 0.58)], ePole: EP(1, 0, 0),
+      feet: [F.clone().add(V(0.15, 0, 0)), F.clone().add(V(-0.15, 0, 0))], kPole: EP(0.3, 1, 0.2), footDir: N(0, lerp(1, 0.4, p), lerp(0.35, 1, p)), prop: { k: 'sled', c: F.clone().addScaledVector(LP.s, 0.09) } }; } },
+  femoral_sentado: { eq: 'legcurlseat', f: p => { const th = lerp(0.05, 1.45, p), K = V(0, 0.56, 0.44), F = K.clone().add(V(0, -Math.sin(th), Math.cos(th)).multiplyScalar(0.46));
+    return { P: V(0, 0.6, 0.02), up: N(0, 1, -0.2), fwd: V(0, 0, 1), hands: FT(0.3, 0.62, 0.15), ePole: EP(1, 0, -0.3), feet: [F.clone().add(V(0.1, 0, 0)), F.clone().add(V(-0.1, 0, 0))], kPole: EP(0, 1, 0), footDir: N(0, Math.cos(th), Math.sin(th)),
+      prop: { k: 'roller', c: F.clone().add(V(0, 0.06, 0)).addScaledVector(V(0, -Math.sin(th), Math.cos(th)), -0.03), pivot: V(0.3, 0.56, 0.42) } }; } },
+  muerto_sumo: { eq: 'deadlift', f: p => { const q = 1 - p, P = V(0, lerp(0.94, 0.55, q), lerp(0, -0.18, q)), up = N(0, lerp(1, 0.78, q), lerp(0, 0.62, q)), bar = V(0, lerp(0.82, 0.225, q), lerp(0.08, 0.06, q));
+    return { P, up, fwd: V(0, 0, 1), hands: pair(bar, 0.17), ePole: EP(0.3, 0, -1), feet: FT(0.36, 0.05, 0.02), kPole: EP(0.7, 0, 0.7), footDir: N(0.5, 0, 1), prop: { k: 'bar', c: bar } }; } },
+  zancadas_caminando: { eq: 'mat', f: (p, t) => { const sw = Math.floor(t / 3.2) % 2 ? -1 : 1, P = V(0, lerp(0.92, 0.58, p), 0.06), fr = frameOf(P, UP, V(0, 0, 1));
+    const front = V(0.12 * sw, 0.05, 0.5), back = V(-0.12 * sw, 0.09, -0.38), feet = sw > 0 ? [front, back] : [back, front];
+    return { P, up: UP, fwd: V(0, 0, 1), hands: fr.S.map((S, i) => S.clone().add(V((i ? -1 : 1) * 0.05, -0.58, 0))), feet, kPole: sw > 0 ? [V(0, 0, 1), V(0, -0.2, 1)] : [V(0, -0.2, 1), V(0, 0, 1)], prop: { k: 'db' } }; } },
+  step_up: { eq: 'box', f: p => { const P = V(0, lerp(0.86, 1.36, p), lerp(0.0, 0.3, p)), up = N(0, 1, lerp(0.18, 0, p)), fr = frameOf(P, up, V(0, 0, 1));
+    return { P, up, fwd: V(0, 0, 1), hands: fr.S.map((S, i) => S.clone().add(V((i ? -1 : 1) * 0.05, -0.58, 0))), feet: [V(0.12, 0.5, 0.42), lv(V(-0.12, 0.05, -0.12), V(-0.12, 0.52, 0.3), Math.max(0, p * 1.4 - 0.4))], kPole: EP(0, 0, 1), prop: { k: 'db' } }; } },
+  prensa_horizontal: { eq: 'hpress', f: p => { const z = lerp(0.98, 0.62, p), fs = [V(0.14, 0.7, z), V(-0.14, 0.7, z)];
+    return { P: V(0, 0.55, -0.05), up: N(0, 1, -0.55), fwd: V(0, 0, 1), hands: FT(0.3, 0.5, 0.08), ePole: EP(1, 0, -0.3), feet: fs, kPole: EP(0.3, 1, 0.3), footDir: N(0, 1, 0.1), prop: { k: 'pad', c: V(0, 0.72, z + 0.05), s: [0.7, 0.5, 0.04], m: 'acc' } }; } },
+  buenos_dias: { eq: 'rack', f: p => { const up = N(0, lerp(1, 0.28, p), lerp(0, 0.96, p)), P = V(0, lerp(0.93, 0.87, p), lerp(0, -0.2, p)), fr = frameOf(P, up, faceZ(up)), bar = fr.C.clone().addScaledVector(up, 0.03).addScaledVector(fr.fwd, -0.08);
+    return { P, up, fwd: faceZ(up), hands: pair(bar, 0.4), ePole: EP(0.3, -1, -1), feet: FT(0.17, 0.05, 0.04), kPole: EP(0.2, 0, 1), prop: { k: 'bar', c: bar } }; } },
+  swing: { eq: 'mat', cyc: 1.6, f: p => { const up = N(0, lerp(0.62, 1, p), lerp(0.78, -0.05, p)), P = V(0, lerp(0.78, 0.94, p), lerp(-0.18, 0.02, p)), fr = frameOf(P, up, faceZ(up)), Sc = lv(fr.S[0], fr.S[1], 0.5);
+    const a = lerp(-0.35, 1.5, p), h = arc(Sc, V(0, -1, 0), V(0, 0, 1), a, 0.58);
+    return { P, up, fwd: faceZ(up), hands: pair(h, 0.04), ePole: EP(0.2, 0, -1), feet: FT(0.22, 0.05, 0.04), kPole: EP(0.3, 0, 1), prop: { k: 'kb', c: h } }; } },
+  // ---------------- HOMBRO ----------------
+  arnold: { eq: 'shoulder', f: p => { const q = 1 - p, y = lerp(1.15, 1.62, q), x = lerp(0.13, 0.19, q), z = lerp(0.32, 0.14, q);
+    return { P: V(0, 0.55, 0.1), up: N(0, 1, -0.05), fwd: V(0, 0, 1), hands: [V(x, y, z), V(-x, y, z)], ePole: [lv(V(0.2, -0.6, 1), V(1, -0.6, 0.2), q), lv(V(-0.2, -0.6, 1), V(-1, -0.6, 0.2), q)], feet: FT(0.2, 0.05, 0.55), kPole: EP(0.2, 1, 1), prop: { k: 'db', vertical: q < 0.4 } }; } },
+  press_hombro_maquina: { eq: 'spress', f: p => { const q = 1 - p, y = lerp(1.12, 1.6, q), hs = [V(0.26, y, 0.12), V(-0.26, y, 0.12)];
+    return { P: V(0, 0.55, 0.1), up: N(0, 1, -0.05), fwd: V(0, 0, 1), hands: hs, ePole: EP(1, -0.6, 0.2), feet: FT(0.2, 0.05, 0.55), kPole: EP(0.2, 1, 1),
+      prop: [{ k: 'line', a: V(0.38, 1.88, -0.28), b: hs[0], r: 0.025, m: 'steel' }, { k: 'line', a: V(-0.38, 1.88, -0.28), b: hs[1], r: 0.025, m: 'steel' }, { k: 'grip', c: hs[0] }, { k: 'grip', c: hs[1] }] }; } },
+  frontales: { eq: 'mat', alt: true, f: (p, t, p2) => { const st = standF(0.15), fr = frameOf(st.P, st.up, st.fwd), h = (i, q) => arc(fr.S[i].clone().add(V(i ? 0.04 : -0.04, 0, 0)), V(0, -1, 0), V(0, 0, 1), lerp(0.15, 1.55, q), 0.58);
+    return { ...st, hands: [h(0, p), h(1, p2)], ePole: EP(0.3, -0.2, -1), feet: FT(0.15, 0.05, 0.18), prop: { k: 'db' } }; } },
+  pajaros: { eq: 'mat', f: p => { const up = N(0, 0.45, 0.9), fwd = faceZ(up), P = V(0, 0.84, -0.12), fr = frameOf(P, up, fwd), a = lerp(0.15, 1.35, p);
+    return { P, up, fwd, hands: [0, 1].map(i => fr.S[i].clone().add(V((i ? -1 : 1) * Math.sin(a) * 0.56, -Math.cos(a) * 0.56, 0))), ePole: EP(0.3, 1, -0.2), feet: FT(0.15, 0.05, 0.05), kPole: EP(0.2, 0, 1), prop: { k: 'db' } }; } },
+  posterior_maquina: { eq: 'pecdeck', f: p => { const a = lerp(0.15, 1.45, p), S = V(0, 1.06, 0.12), h = s => S.clone().add(V(s * (0.2 + Math.sin(a) * 0.52), 0.03, -Math.cos(a) * 0.5));
+    return { P: V(0, 0.58, 0.14), up: N(0, 1, 0.05), fwd: V(0, 0, -1), hands: [h(1), h(-1)], ePole: EP(0.3, 0.6, 1), feet: FT(0.2, 0.05, -0.3), kPole: EP(0.2, 1, -1), footDir: V(0, 0, -1), prop: { k: 'pec' } }; } },
+  laterales_polea: { eq: 'cable', f: p => { const P = V(-0.36, 0.94, -0.4), fr = frameOf(P, UP, V(0, 0, 1)), a = lerp(0.2, 1.5, p), h0 = fr.S[0].clone().add(V(Math.sin(a) * 0.57, -Math.cos(a) * 0.57, 0.06));
+    return { P, up: UP, fwd: V(0, 0, 1), hands: [h0, V(-0.8, 1.15, -0.48)], ePole: [V(0, 0.4, -1), V(-0.3, -1, 0)], feet: [V(-0.22, 0.05, -0.36), V(-0.5, 0.05, -0.36)], prop: { k: 'cable', from: V(-0.85, 0.2, -0.55), i: 0 } }; } },
+  remo_menton: { eq: 'rack', f: p => { const bar = V(0, lerp(0.82, 1.34, p), 0.14);
+    return { ...standF(0.04), hands: pair(bar, 0.12), ePole: EP(1, 0.8, -0.2), feet: FT(0.15, 0.05, 0.06), prop: { k: 'bar', c: bar } }; } },
+  smith_militar: { eq: 'smithseat', f: p => { const bar = V(0, lerp(1.92, 1.42, p), -0.02);
+    return { P: V(0, 0.56, 0.24), up: N(0, 1, -0.12), fwd: V(0, 0, 1), hands: pair(bar, 0.3), ePole: EP(1, -0.6, 0.4), feet: FT(0.22, 0.05, 0.62), kPole: EP(0.2, 1, 1), prop: { k: 'bar', c: bar } }; } },
+  // ---------------- BRAZO ----------------
+  curl_barra: { eq: 'dumbbells', f: p => { const S = V(0, 1.41, 0.25), hs = [curlArm(S.clone().add(V(0.2, 0, 0)), 1, p), curlArm(S.clone().add(V(-0.2, 0, 0)), -1, p)];
+    return { P: stand(0.25), up: UP, fwd: V(0, 0, 1), hands: hs, ePole: EP(0, 0, -1), feet: FT(0.15, 0.05, 0.28), prop: { k: 'bar', c: lv(hs[0], hs[1], 0.5), short: true } }; } },
+  curl_z: { eq: 'dumbbells', f: p => { const S = V(0, 1.41, 0.25), hs = [curlArm(S.clone().add(V(0.17, 0, 0)), 1, p), curlArm(S.clone().add(V(-0.17, 0, 0)), -1, p)];
+    return { P: stand(0.25), up: N(0, 1, -0.03), fwd: V(0, 0, 1), hands: hs, ePole: EP(0.1, 0, -1), feet: [V(0.15, 0.05, 0.35), V(-0.15, 0.05, 0.18)], prop: { k: 'bar', c: lv(hs[0], hs[1], 0.5), short: true } }; } },
+  curl_predicador: { eq: 'preacher', f: p => { const th = lerp(-0.45, 1.75, p), hs = [1, -1].map(s => V(s * 0.15, 0.98, 0.44).add(V(0, Math.sin(th), Math.cos(th)).multiplyScalar(0.29)));
+    return { P: V(0, 0.68, 0.02), up: N(0, 1, 0.2), fwd: V(0, 0, 1), hands: hs, ePole: EP(0, -0.5, 1), feet: FT(0.22, 0.05, 0.45), kPole: EP(0.2, 1, 1), prop: { k: 'bar', c: lv(hs[0], hs[1], 0.5), short: true } }; } },
+  curl_concentrado: { eq: 'pbench', f: p => { const up = N(0, 0.8, 0.6), fwd = V(0, -0.6, 0.8), P = V(0, 0.58, 0.0), E = V(-0.11, 0.62, 0.36), th = lerp(-1.5, 1.85, p), h = E.clone().add(V(0, Math.sin(th), Math.cos(th)).multiplyScalar(0.29));
+    return { P, up, fwd, hands: [V(0.24, 0.6, 0.4), h], ePole: [V(0.5, 0, 0.3), V(0.3, -0.6, 0.5)], feet: FT(0.32, 0.05, 0.46), kPole: [V(0.4, 1, 0.5), V(-0.4, 1, 0.5)], prop: { k: 'db', which: [1] } }; } },
+  curl_polea: { eq: 'cable', f: p => { const S = V(0, 1.41, 0.32), hs = [curlArm(S.clone().add(V(0.2, 0, 0)), 1, p, -1), curlArm(S.clone().add(V(-0.2, 0, 0)), -1, p, -1)];
+    return { P: V(0, 0.94, 0.32), up: UP, fwd: V(0, 0, -1), hands: hs, ePole: EP(0, 0, 1), feet: FT(0.15, 0.05, 0.3), footDir: V(0, 0, -1), prop: { k: 'cable', from: V(0, 0.15, -0.55), kind: 'bar' } }; } },
+  curl_inclinado: { eq: 'incline45', f: p => { const { up, fwd } = inc(45), P = V(0, 0.6, 0.3), fr = frameOf(P, up, fwd), hs = [0, 1].map(i => { const E = fr.S[i].clone().add(V(i ? -0.03 : 0.03, -0.3, 0)), a = lerp(0.1, 2.1, p); return E.add(V(0, -Math.cos(a), Math.sin(a)).multiplyScalar(0.29)); });
+    return { P, up, fwd, hands: hs, ePole: EP(0, 0, -1), feet: FT(0.28, 0.05, 0.68), kPole: EP(0.3, 1, 0.2), prop: { k: 'db', vertical: false } }; } },
+  curl_muneca: { eq: 'pbench', f: p => { const y = lerp(0.6, 0.67, p), hs = FT(0.1, y, 0.46);
+    return { P: V(0, 0.58, -0.05), up: N(0, 1, 0.45), fwd: V(0, 0, 1), hands: hs, ePole: EP(0.1, -1, -0.3), feet: FT(0.2, 0.05, 0.5), kPole: EP(0.2, 1, 1), prop: { k: 'bar', c: V(0, y + 0.01, 0.48), short: true } }; } },
+  frances: { eq: 'pbench', f: p => { const b = lerp(0.05, 1.95, p), hs = [1, -1].map(s => V(s * 0.12, 0.6 + 0.29, -0.2).add(V(0, Math.cos(b), -Math.sin(b)).multiplyScalar(0.29)));
+    return { P: V(0, 0.6, 0.3), ...SUP, hands: hs, ePole: EP(0.2, 1, 0.3), feet: FT(0.3, 0.05, 0.62), kPole: EP(0.3, 1, 0), prop: { k: 'bar', c: lv(hs[0], hs[1], 0.5), short: true } }; } },
+  triceps_barra: { eq: 'cable', f: p => { const S = V(0, 1.41, -0.1), a = lerp(1.95, 0.12, p), arm = s => S.clone().add(V(s * 0.2, -0.29, -0.05)).add(V(0, -Math.cos(a), -Math.sin(a)).multiplyScalar(0.29));
+    return { P: stand(-0.08), up: N(0, 1, -0.12), fwd: V(0, 0, -1), hands: [arm(1), arm(-1)], ePole: EP(0, 0, 1), feet: FT(0.15, 0.05, -0.06), footDir: V(0, 0, -1), prop: { k: 'cable', from: V(0, 2.18, -0.55), kind: 'bar' } }; } },
+  triceps_nuca: { eq: 'cable', f: p => { const st = { P: V(0, 0.92, 0.0), up: N(0, 1, 0.3), fwd: V(0, 0, 1) }, fr = frameOf(st.P, st.up, st.fwd), th = lerp(2.55, 0.55, p);
+    const hs = [0, 1].map(i => { const E = fr.S[i].clone().add(V(i ? 0.06 : -0.06, 0.23, 0.18)); return E.add(V(0, Math.sin(th), Math.cos(th)).multiplyScalar(0.29)); });
+    return { ...st, hands: hs, ePole: EP(0.2, 1, 0.3), feet: [V(0.15, 0.05, 0.3), V(-0.15, 0.05, -0.15)], kPole: EP(0, 0, 1), prop: { k: 'cable', from: V(0, 2.18, -0.55) } }; } },
+  patada_triceps: { eq: 'mat', f: p => { const P = V(0, 0.8, -0.16), up = N(0, 0.5, 0.87), fwd = faceZ(up), fr = frameOf(P, up, fwd), b = lerp(0, 1.45, p);
+    const hs = [0, 1].map(i => { const E = fr.S[i].clone().addScaledVector(up, -0.24).add(V(0, -0.17, 0)); return E.add(arc(V(), V(0, -1, 0), up.clone().negate(), b, 0.29)); });
+    return { P, up, fwd, hands: hs, ePole: EP(0.1, 1, 0.3), feet: FT(0.15, 0.05, 0.02), kPole: EP(0.2, 0, 1), prop: { k: 'db' } }; } },
+  press_cerrado: { eq: 'bench', f: p => { const bar = V(0, lerp(1.17, 0.82, p), lerp(-0.22, -0.08, p));
+    return { P: V(0, 0.6, 0.3), ...SUP, hands: pair(bar, 0.15), ePole: EP(0.3, -0.6, 1), feet: FT(0.3, 0.05, 0.62), kPole: EP(0.3, 1, 0), prop: { k: 'bar', c: bar } }; } },
+  fondos_banco: { eq: 'pbenchBack', f: p => { const P = V(0, lerp(0.6, 0.32, p), -0.2);
+    return { P, up: N(0, 1, -0.05), fwd: V(0, 0, 1), hands: FT(0.2, 0.5, -0.36), ePole: EP(0.1, 0, -1), feet: FT(0.12, 0.05, 0.72), kPole: EP(0, 1, 0), footDir: N(0, 1, 0.4) }; } },
+  triceps_cuerda: ANIM.triceps,
+  // ---------------- CORE ----------------
+  elevacion_piernas: { eq: 'tower', f: p => { const P = V(0, 1.12, -0.28), a = lerp(0.05, 1.5, p);
+    return { P, up: N(0, 1, lerp(0, -0.2, p)), fwd: V(0, 0, 1), hands: FT(0.32, 2.22, -0.3), ePole: EP(1, -0.2, 0.2), feet: FT(0.08, P.y - Math.cos(a) * 0.86, P.z + Math.sin(a) * 0.86), kPole: EP(0, -0.3, 1), footDir: N(0, Math.sin(a), Math.cos(a)) }; } },
+  rueda: { eq: 'mat', f: p => { const P = lv(V(0, 0.5, -0.28), V(0, 0.34, 0.08), p), Ct = lv(V(0, 0.7, 0.16), V(0, 0.38, 0.55), p), up = Ct.clone().sub(P).normalize(), fwd = V(0, -up.z, up.y), w = V(0, 0.12, lerp(0.3, 0.92, p));
+    return { P, up, fwd, hands: pair(w, 0.16), ePole: EP(0.2, 1, -0.3), feet: FT(0.1, 0.06, -0.72), kPole: EP(0, -1, 0.3), footDir: N(0, -1, -0.3), prop: { k: 'wheel', c: w } }; } },
+  plancha_lateral: { eq: 'mat', f: p => { const ph = lerp(0.3, 0.24, p), up = V(0, Math.sin(ph), Math.cos(ph)), F = V(0, 0.06, -0.9), P = F.clone().addScaledVector(up, 0.92), fwd = V(1, 0, 0), fr = frameOf(P, up, fwd);
+    return { P, up, fwd, hands: [P.clone().addScaledVector(fr.side, 0.2).addScaledVector(up, 0.08), V(0.26, 0.04, fr.C.z)], ePole: [V(0.5, 1, 0), V(0, -1, 0)], feet: [V(0, 0.15, -0.92), V(0, 0.06, -0.88)], kPole: EP(1, 0, 0), footDir: V(1, 0, 0) }; } },
+  giros_rusos: { eq: 'mat', cyc: 2.2, f: p => { const up = N(0, 0.75, -0.66), base = V(0, 0.66, 0.75), ang = lerp(-0.65, 0.65, p), fwd = rotA(base, up, ang), P = V(0, 0.13, 0.05), fr = frameOf(P, up, fwd), c = fr.C.clone().addScaledVector(fr.fwd, 0.3).addScaledVector(up, -0.2);
+    return { P, up, fwd, hands: pair(c, 0.05, fr.side), ePole: EP(0.6, -1, 0), feet: FT(0.1, 0.28, 0.62), kPole: EP(0.2, 1, 0.3), prop: { k: 'db1', c, vertical: true } }; } },
+  crunch_polea: { eq: 'cable', f: p => { const up = N(0, lerp(1, 0.28, p), lerp(-0.15, -0.96, p)), fwd = faceNZ(up), P = V(0, 0.55, 0.3), fr = frameOf(P, up, fwd), c = fr.C.clone().addScaledVector(up, 0.06).addScaledVector(fr.fwd, 0.1);
+    return { P, up, fwd, hands: pair(c, 0.09, fr.side), ePole: EP(0.6, -1, 0), feet: FT(0.12, 0.06, 0.78), kPole: EP(0, -1, -0.3), footDir: N(0, -1, 0.4), prop: { k: 'cable', from: V(0, 2.18, -0.55) } }; } },
+  crunch_bici: { eq: 'mat', alt: true, cyc: 2.2, f: (p, t, p2) => { const up = N(0.0, lerp(0.25, 0.5, Math.max(p, p2)), -1), P = V(0, 0.12, 0.05), fr = frameOf(P, up, V(0, 1, 0)), back = fr.C.clone().addScaledVector(up, 0.2).addScaledVector(fr.fwd, -0.08);
+    const ft = (s, q) => lv(V(s * 0.12, 0.25, 0.8), V(s * 0.12, 0.42, 0.25), q);
+    return { P, up, fwd: V(0, 1, 0), hands: [back.clone().addScaledVector(fr.side, 0.1), back.clone().addScaledVector(fr.side, -0.1)], ePole: EP(1, 0.2, 0), feet: [ft(1, p2), ft(-1, p)], kPole: EP(0, 1, 0.3) }; } },
+  escaladores: { eq: 'mat', alt: true, cyc: 0.9, f: (p, t, p2) => { const ph = 0.42, up = V(0, Math.sin(ph), Math.cos(ph)), P = V(0, 0.07, -0.95).addScaledVector(up, 0.92), ft = (s, q) => lv(V(s * 0.1, 0.07, -0.95), V(s * 0.1, 0.25, -0.2), q);
+    return { P, up, fwd: V(0, -Math.cos(ph), Math.sin(ph)), hands: FT(0.2, 0.04, 0.5), ePole: EP(1, 0.4, -0.6), feet: [ft(1, p), ft(-1, p2)], kPole: EP(0, -1, 0.6), footDir: N(0, -1, 0.15) }; } },
+  lenador: { eq: 'cable', f: p => { const st = { P: V(0, 0.9, -0.15), up: UP }, ang = lerp(0.65, -0.55, p), fwd = rotA(V(0, 0, 1), UP, ang), c = lv(V(0.55, 1.7, -0.25), V(-0.35, 0.78, 0.3), p);
+    return { ...st, fwd, hands: pair(c, 0.04), ePole: EP(0.3, -0.5, -0.5), feet: FT(0.25, 0.05, -0.15), kPole: EP(0.3, 0, 1), footDir: V(0, 0, 1), prop: { k: 'cable', from: V(0.85, 2.05, -0.55), c } }; } },
+  pallof: { eq: 'cable', f: p => { const c = V(0, 1.12, lerp(-0.05, 0.38, p));
+    return { ...standF(-0.2), hands: pair(c, 0.03), ePole: EP(1, -0.6, 0), feet: FT(0.22, 0.05, -0.2), kPole: EP(0.3, 0, 1), prop: { k: 'cable', from: V(-0.85, 1.12, -0.5), c } }; } },
+  granjero: { eq: 'deadlift', cyc: 1.1, alt: true, f: (p, t, p2) => { const P = V(0, 0.93 + Math.abs(p - p2) * 0.02, 0.0), fr = frameOf(P, UP, V(0, 0, 1)), ft = (s, q) => V(s * 0.13, 0.05 + q * 0.12, 0.02 + (q - 0.5) * 0.18);
+    return { P, up: UP, fwd: V(0, 0, 1), hands: fr.S.map((S, i) => S.clone().add(V((i ? -1 : 1) * 0.06, -0.58, 0))), feet: [ft(1, p), ft(-1, p2)], kPole: EP(0, 0, 1), prop: { k: 'db', vertical: false } }; } },
+  burpees: { eq: 'mat', cyc: 3.6, f: (p, t) => { const x = (t % 3.6) / 3.6 * 4;
+    const standUp = { P: V(0, 0.94, 0), up: UP, fwd: V(0, 0, 1), hands: [V(0.25, 1.95, 0.05), V(-0.25, 1.95, 0.05)], feet: FT(0.15, 0.05, 0.05), ePole: EP(1, 0, 0), kPole: EP(0, 0, 1), footDir: V(0, 0, 1) };
+    const squat = { P: V(0, 0.5, -0.15), up: N(0, 0.6, 0.8), fwd: V(0, -0.8, 0.6), hands: FT(0.22, 0.04, 0.42), feet: FT(0.15, 0.05, 0.05), ePole: EP(1, 0, 0), kPole: EP(0.2, 0.3, 1), footDir: V(0, 0, 1) };
+    const plank = { P: V(0, 0.07, -0.95).addScaledVector(V(0, Math.sin(0.36), Math.cos(0.36)), 0.92), up: V(0, Math.sin(0.36), Math.cos(0.36)), fwd: V(0, -Math.cos(0.36), Math.sin(0.36)), hands: FT(0.22, 0.04, 0.44), feet: FT(0.1, 0.07, -0.95), ePole: EP(1, 0.4, -0.6), kPole: EP(0, -1, 0), footDir: N(0, -1, 0.15) };
+    const jump = { ...standUp, P: V(0, 1.1, 0), feet: FT(0.15, 0.2, 0.05) };
+    return kf([standUp, squat, plank, squat, jump], x); } },
+  // ---------------- CARDIO ----------------
+  eliptica: { eq: 'elliptical', cyc: 1.2, f: (p, t) => { const th = t * Math.PI * 2 / 1.2, ft = (s, ph) => V(s * 0.12, 0.36 + Math.sin(ph) * 0.07, 0.05 + Math.cos(ph) * 0.26), hd = (s, ph) => V(s * 0.24, 1.22, -0.25 + Math.cos(ph) * 0.15);
+    const hs = [hd(1, th + Math.PI), hd(-1, th)];
+    return { P: V(0, 1.24 + Math.sin(th * 2) * 0.01, 0.06), up: N(0, 1, -0.08), fwd: V(0, 0, -1), hands: hs, ePole: EP(0.4, -0.3, 1), feet: [ft(1, th), ft(-1, th + Math.PI)], kPole: EP(0, 0, -1), footDir: V(0, 0, -1),
+      prop: [{ k: 'line', a: V(0.24, 0.3, -0.5), b: hs[0], r: 0.025, m: 'steel' }, { k: 'line', a: V(-0.24, 0.3, -0.5), b: hs[1], r: 0.025, m: 'steel' }] }; } },
+  remo_ergo: { eq: 'rower', cyc: 2.2, f: p => { const catchP = { P: V(0, 0.42, -0.02), up: N(0, 1, -0.45), fwd: V(0, 0, -1), hands: FT(0.12, 0.58, -0.42), feet: FT(0.11, 0.28, -0.52), ePole: EP(0.3, -1, 0.3), kPole: EP(0.2, 1, -0.3), footDir: N(0, 0.6, -1) };
+    const finish = { P: V(0, 0.42, 0.42), up: N(0, 1, 0.35), fwd: V(0, 0, -1), hands: FT(0.14, 0.75, 0.22), feet: FT(0.11, 0.28, -0.52), ePole: EP(1, 0, 1), kPole: EP(0.2, 1, -0.3), footDir: N(0, 0.6, -1) };
+    const s = kf([catchP, finish], p), c = lv(s.hands[0], s.hands[1], 0.5);
+    return { ...s, prop: [{ k: 'line', a: V(0, 0.52, -0.62), b: c, r: 0.005 }, { k: 'cable', from: V(0, 0.52, -0.62), c, kind: 'bar' }, { k: 'pad', c: V(0, 0.36, s.P.z), s: [0.3, 0.06, 0.3], m: 'pad' }] }; } },
+  escaladora: { eq: 'stair', cyc: 1.2, alt: true, f: (p, t, p2) => { const ft = (s, q) => V(s * 0.12, 0.3 + q * 0.22, 0.0 - q * 0.16), P = V(0, 1.18 + Math.max(p, p2) * 0.08, 0.15);
+    return { P, up: N(0, 1, -0.12), fwd: V(0, 0, -1), hands: FT(0.38, 1.25, 0.05), ePole: EP(1, -0.4, 0.3), feet: [ft(1, p), ft(-1, p2)], kPole: EP(0, 0, -1), footDir: V(0, 0, -1) }; } },
+  comba: { eq: 'ropejump', cyc: 0.5, f: (p, t) => { const th = t * Math.PI * 2 / 0.5, h = Math.max(0, Math.sin(th)) * 0.08, P = V(0, 0.95 + h, 0);
+    const hs = [1, -1].map(s => V(s * 0.3, 0.98 + h, 0.12 + Math.cos(th) * 0.03));
+    return { P, up: UP, fwd: V(0, 0, 1), hands: hs, ePole: EP(0.2, 0, -1), feet: FT(0.1, 0.05 + h, 0.02), kPole: EP(0, 0, 1), footDir: N(0, -0.3, 1), prop: { k: 'rope', c: V(0, 0.98 + h, 0.1), ang: th } }; } },
+  spinning: { eq: 'bike', cyc: 0.8, f: (p, t) => { const th = t * Math.PI * 2 / 0.8, c = V(0, 0.35, -0.05), ped = (s, ph) => c.clone().add(V(s * 0.13, Math.sin(ph) * 0.17, -Math.cos(ph) * 0.17));
+    return { P: V(0, 1.18 + Math.sin(th * 2) * 0.015, 0.08), up: N(0, 1, -0.45), fwd: V(0, 0, -1), hands: FT(0.2, 1.11, -0.36), ePole: EP(0.6, -0.5, 0.4), feet: [ped(1, th), ped(-1, th + Math.PI)], kPole: EP(0, 0.3, -1), footDir: V(0, 0, -1) }; } },
+  cinta_inclinada: { eq: 'treadmillInc', cyc: 1.1, f: (p, t) => { const th = t * Math.PI * 2 / 1.1, lg = (s, ph) => { const z = Math.cos(ph) * 0.28; return V(s * 0.1, 0.27 + z * 0.12 + Math.max(0, Math.sin(ph)) * 0.08, z); };
+    const P = V(0, 1.06, 0.02), up = N(0, 1, -0.18), fr = frameOf(P, up, V(0, 0, -1)), hand = (i, ph) => fr.S[i].clone().add(V(0, -0.5, Math.cos(ph) * 0.16));
+    return { P, up, fwd: V(0, 0, -1), hands: [hand(0, th + Math.PI), hand(1, th)], ePole: EP(0, -0.3, 1), feet: [lg(1, th), lg(-1, th + Math.PI)], kPole: EP(0, 0, -1), footDir: N(0, 0.12, -1) }; } },
+  airbike: { eq: 'bike', cyc: 1.0, f: (p, t) => { const th = t * Math.PI * 2, c = V(0, 0.35, -0.05), ped = (s, ph) => c.clone().add(V(s * 0.13, Math.sin(ph) * 0.17, -Math.cos(ph) * 0.17)), hs = [1, -1].map((s, i) => V(s * 0.22, 1.08, -0.34 + Math.cos(th + i * Math.PI) * 0.14));
+    return { P: V(0, 1.0, 0.32), up: N(0, 1, -0.35), fwd: V(0, 0, -1), hands: hs, ePole: EP(0.6, -0.5, 0.4), feet: [ped(1, th), ped(-1, th + Math.PI)], kPole: EP(0, 0.3, -1), footDir: V(0, 0, -1),
+      prop: [{ k: 'line', a: V(0.22, 0.45, -0.42), b: hs[0], r: 0.022, m: 'steel' }, { k: 'line', a: V(-0.22, 0.45, -0.42), b: hs[1], r: 0.022, m: 'steel' }] }; } },
+});
+
+// ---------- objetos que se mueven con la persona ----------
+function ezbar() { const b = new THREE.Group(); cyl(b, 0.014, 1.25, MAT.steel, 0, 0, 0, 'x', 16); [-1, 1].forEach(s => { cyl(b, 0.025, 0.22, MAT.steel, s * 0.5, 0, 0, 'x', 16); plate(b, 0.13, 0.035, s * 0.44, 0, 0); plate(b, 0.1, 0.03, s * 0.48, 0, 0); }); return b; }
+function kettle() { const k = new THREE.Group(); const s = new THREE.Mesh(new THREE.SphereGeometry(0.1, 24, 16), MAT.plate); s.position.y = -0.14; s.castShadow = true; k.add(s);
+  const h = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.014, 8, 24, Math.PI), MAT.steel); h.position.y = -0.04; h.rotation.z = Math.PI; k.add(h); return k; }
+function wheel() { const w = new THREE.Group(); cyl(w, 0.11, 0.06, MAT.acc, 0, 0, 0, 'x', 32); cyl(w, 0.014, 0.42, MAT.steel, 0, 0, 0, 'x'); [-1, 1].forEach(s => cyl(w, 0.02, 0.1, MAT.pad, s * 0.17, 0, 0, 'x')); return w; }
+const MATS = { cable: MAT.cable, steel: MAT.steel, frame: MAT.frame, pad: MAT.pad, acc: MAT.acc };
 function makeProps(scene, anim) {
-  const g = new THREE.Group(); scene.add(g); const o = {};
-  return {
-    update(pose, out) {
-      const pr = pose.prop; if (!pr) return;
-      if (pr.k === 'bar') { o.bar ||= (g.add(barbell(2.1, anim.eq === 'deadlift' ? [0.225, 0.225] : [0.225, 0.2])), g.children[g.children.length - 1]); o.bar.position.copy(pr.c); }
-      if (pr.k === 'db') { if (!o.db) o.db = [dumbbell(0.06), dumbbell(0.06)].map(d => (g.add(d), d)); o.db.forEach((d, i) => { d.position.copy(out.hands[i]); if (pr.vertical) d.rotation.set(0, 0, Math.PI / 2); }); }
-      if (pr.k === 'sled') { if (!o.sled) { o.sled = sled(pr.c); g.add(o.sled); } o.sled.position.copy(pr.c); }
-      if (pr.k === 'roller') { if (!o.rl) { o.rl = roller(); g.add(o.rl); o.arm = rod(g, V(), V(0, 1, 0), 0.025, MAT.steel); } o.rl.position.copy(pr.c); place(o.arm, pr.pivot, V(0.3, pr.c.y, pr.c.z), 0.025); }
-      if (pr.k === 'cable') {
-        if (!o.h) { o.h = pr.kind === 'lat' ? latBar() : pr.kind === 'v' ? vHandle() : (() => { const r = new THREE.Group(); cyl(r, 0.018, 0.16, MAT.pad, 0, 0, 0, 'x'); return r; })(); g.add(o.h); o.cb = rod(g, V(), V(0, 1, 0), 0.006, MAT.cable); }
-        const c = pr.kind === 'lat' ? pr.c : out.hands[0].clone().lerp(out.hands[1], 0.5); o.h.position.copy(c); place(o.cb, pr.from, c, 0.006);
-      }
-      if (pr.k === 'cables') { if (!o.cs) { o.cs = [0, 1].map(() => rod(g, V(), V(0, 1, 0), 0.006, MAT.cable)); o.hs = [handle(), handle()].map(h => (g.add(h), h)); }
-        [0, 1].forEach(i => { place(o.cs[i], pr.from[i], out.hands[i], 0.006); o.hs[i].position.copy(out.hands[i]); }); }
-      if (pr.k === 'pec') { if (!o.pp) { o.pp = [pecPad(), pecPad()].map(x => (g.add(x), x)); o.pa = [0, 1].map(() => [rod(g, V(), V(0, 1, 0), 0.025, MAT.steel), rod(g, V(), V(0, 1, 0), 0.025, MAT.steel)]); }
-        [1, -1].forEach((s, i) => { const h = out.hands[i], top = V(h.x, 1.6, h.z); o.pp[i].position.copy(h).add(V(0, 0.08, 0.03)); o.pp[i].rotation.y = Math.atan2(h.x - s * 0.22, h.z + 0.12);
-          place(o.pa[i][0], V(s * 0.22, 1.6, -0.12), top, 0.025); place(o.pa[i][1], top, h.clone().add(V(0, 0.2, 0)), 0.025); }); }
-    },
+  const g = new THREE.Group(); scene.add(g); const cache = {};
+  const get = (key, mk) => cache[key] ||= (() => { const o = mk(); g.add(o); return o; })();
+  const one = (pr, out, k) => {
+    if (pr.k === 'bar') { const b = get(k + 'bar', () => pr.short ? ezbar() : barbell(2.1, pr.plates || (anim.eq === 'deadlift' || anim.eq === 'tbar' ? [0.225, 0.225] : [0.225, 0.2]))); b.position.copy(pr.c); if (pr.rotY) b.rotation.y = pr.rotY; }
+    if (pr.k === 'db') { const ds = get(k + 'db', () => { const gg = new THREE.Group(); gg.add(dumbbell(0.06), dumbbell(0.06)); return gg; }).children;
+      ds.forEach((d, i) => { const on = !pr.which || pr.which.includes(i); d.visible = on; if (on) { d.position.copy(out.hands[i]); d.rotation.set(0, 0, pr.vertical ? Math.PI / 2 : 0); } }); }
+    if (pr.k === 'db1') { const d = get(k + 'db1', () => dumbbell(0.07)); d.position.copy(pr.c); d.rotation.set(0, 0, pr.vertical ? Math.PI / 2 : 0); }
+    if (pr.k === 'kb') { const o = get(k + 'kb', kettle); o.position.copy(pr.c); }
+    if (pr.k === 'wheel') { const o = get(k + 'wh', wheel); o.position.copy(pr.c); o.rotation.x = pr.c.z * 9; }
+    if (pr.k === 'line') { const o = get(k + 'ln', () => { const m = new THREE.Mesh(unitCyl, MATS[pr.m || 'cable']); m.castShadow = true; return m; }); place(o, pr.a, pr.b, pr.r || 0.006); }
+    if (pr.k === 'grip') { const o = get(k + 'gr', handle); o.position.copy(pr.c); }
+    if (pr.k === 'rope') { const o = get(k + 'rp', () => { const m = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.008, 6, 64), MAT.cable); return m; }); o.position.copy(pr.c); o.scale.set(0.36, 1, 1); o.rotation.set(pr.ang, 0, 0); }
+    if (pr.k === 'pad') { const o = get(k + 'pd', () => { const m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), MATS[pr.m || 'pad']); m.castShadow = true; return m; }); o.position.copy(pr.c); o.scale.set(...pr.s); o.rotation.set(pr.rx || 0, pr.ry || 0, 0); }
+    if (pr.k === 'tbar') { const o = get(k + 'tb', () => { const m = new THREE.Mesh(unitCyl, MAT.steel); m.castShadow = true; return m; }); place(o, pr.pivot, pr.c, 0.022);
+      const pl = get(k + 'tp', () => { const p2 = new THREE.Group(); plate(p2, 0.2, 0.05, 0, 0, 0); return p2; }); pl.position.copy(pr.c.clone().add(pr.c.clone().sub(pr.pivot).normalize().multiplyScalar(0.12))); pl.rotation.y = Math.PI / 2; }
+    if (pr.k === 'sled') { const o = get(k + 'sl', () => sled(pr.c)); o.position.copy(pr.c); }
+    if (pr.k === 'roller') { const r = get(k + 'rl', roller), arm = get(k + 'ra', () => { const m = new THREE.Mesh(unitCyl, MAT.steel); return m; }); r.position.copy(pr.c); place(arm, pr.pivot, V(pr.pivot.x, pr.c.y, pr.c.z), 0.025); }
+    if (pr.k === 'cable') { const h = get(k + 'ch', () => pr.kind === 'lat' ? latBar() : pr.kind === 'v' ? vHandle() : pr.kind === 'bar' ? (() => { const r = new THREE.Group(); cyl(r, 0.014, 0.5, MAT.steel, 0, 0, 0, 'x'); return r; })() : (() => { const r = new THREE.Group(); cyl(r, 0.018, 0.16, MAT.pad, 0, 0, 0, 'x'); return r; })());
+      const cb = get(k + 'cb', () => { const m = new THREE.Mesh(unitCyl, MAT.cable); return m; });
+      const c = pr.c || (pr.i != null ? out.hands[pr.i] : out.hands[0].clone().lerp(out.hands[1], 0.5)); h.position.copy(c); place(cb, pr.from, c, 0.006); }
+    if (pr.k === 'cables') { const cs = [0, 1].map(i => get(k + 'cs' + i, () => new THREE.Mesh(unitCyl, MAT.cable))), hs = [0, 1].map(i => get(k + 'hs' + i, handle));
+      [0, 1].forEach(i => { place(cs[i], pr.from[i], out.hands[i], 0.006); hs[i].position.copy(out.hands[i]); }); }
+    if (pr.k === 'pec') { const pp = [0, 1].map(i => get(k + 'pp' + i, pecPad)), pa = [0, 1].map(i => [0, 1].map(j => get(k + 'pa' + i + j, () => new THREE.Mesh(unitCyl, MAT.steel))));
+      [1, -1].forEach((s, i) => { const h = out.hands[i], top = V(h.x, 1.6, h.z); pp[i].position.copy(h).add(V(0, 0.08, 0.03)); pp[i].rotation.y = Math.atan2(h.x - s * 0.22, h.z + 0.12);
+        place(pa[i][0], V(s * 0.22, 1.6, -0.12), top, 0.025); place(pa[i][1], top, h.clone().add(V(0, 0.2, 0)), 0.025); }); }
   };
+  return { update(pose, out) { const pr = pose.prop; if (!pr) return; (Array.isArray(pr) ? pr : [pr]).forEach((x, i) => x && one(x, out, i)); } };
 }
 
 // ============================================================ ESCENA
 let ctx = null;
+function envOf(renderer) {
+  const pm = new THREE.PMREMGenerator(renderer), s = new THREE.Scene(); s.background = new THREE.Color(0x07090C);
+  const pl = (c, k, x, y, z, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 1, 0); s.add(m); };
+  pl(0xffffff, 2.6, 0, 6, 1.5, 7, 3); pl(0xffffff, 1.3, 5, 3, 5, 4, 3); pl(0xFF7A1A, 1.4, -5, 2, -3, 3, 4); pl(0x19C2B0, 1.1, 5, 2, -4, 3, 4);
+  const t = pm.fromScene(s, 0.035).texture; pm.dispose(); return t;
+}
 function lights(scene, strong = 1) {
   scene.add(new THREE.HemisphereLight(0xCFE8FF, 0x202630, 1.6 * strong));
   const fill = new THREE.DirectionalLight(0xffffff, 1.1); fill.position.set(-3, 2.5, 4); scene.add(fill);
-  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 5, 4); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+  const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 5, 4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 3; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
   Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(key);
   const rim = new THREE.PointLight(0xFF7A1A, 14, 8); rim.position.set(-2.5, 1.8, -2); scene.add(rim);
   const rim2 = new THREE.PointLight(0x19C2B0, 10, 8); rim2.position.set(2.5, 1.2, -2.5); scene.add(rim2);
 }
-function mount3D(el, modelo, exId) {
+function mount3D(el, modelo, exId, hi) {
   unmount3D();
   const w = el.clientWidth, h = el.clientHeight;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   el.appendChild(renderer.domElement);
-  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x07090C, 7, 15); lights(scene);
+  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x07090C, 7, 15); lights(scene); try { scene.environment = envOf(renderer); scene.environmentIntensity = 0.55; } catch { /* sin entorno */ }
   const floor = new THREE.Mesh(new THREE.CircleGeometry(3.2, 64), new THREE.MeshStandardMaterial({ color: 0x0C0F14, roughness: 0.85, metalness: 0.2 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const ring = new THREE.Mesh(new THREE.RingGeometry(2.0, 2.03, 96), new THREE.MeshBasicMaterial({ color: 0xFF7A1A, transparent: true, opacity: 0.5 })); ring.rotation.x = -Math.PI / 2; ring.position.y = 0.002; scene.add(ring);
@@ -1669,11 +2018,11 @@ function mount3D(el, modelo, exId) {
   const cam = new THREE.PerspectiveCamera(38, w / h, 0.05, 50);
   const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableDamping = true; ctl.enablePan = false; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.2; ctl.maxPolarAngle = Math.PI * 0.49;
   const st = { machine: null, person: null, props: null, anim: null, t: 0, propsG: null };
-  function setup(exId2) {
+  function setup(exId2, hi2) {
     [st.machine, st.person?.g, st.propsG].forEach(o => o && (scene.remove(o), o.traverse(x => x.geometry && x.geometry !== unitCyl && x.geometry.dispose())));
     st.anim = exId2 ? ANIM[exId2] : null; st.t = 0;
     const g = new THREE.Group(); (BUILD[st.anim?.eq || modelo] || BUILD.bench)(g, !!st.anim); scene.add(g); st.machine = g;
-    if (st.anim) { st.person = makePerson(st.anim.hi); scene.add(st.person.g); const before = scene.children.length; st.props = makeProps(scene, st.anim); st.propsG = scene.children[before]; frame(0); }
+    if (st.anim) { st.person = makePerson(hi2 || st.anim.hi); scene.add(st.person.g); const before = scene.children.length; st.props = makeProps(scene, st.anim); st.propsG = scene.children[before]; frame(0); }
     else { st.person = null; st.props = null; st.propsG = null; }
     const bb = new THREE.Box3().setFromObject(g); if (st.person) bb.expandByObject(st.person.g);
     const size = bb.getSize(V()), c = bb.getCenter(V()), dist = Math.max(size.x, size.y, size.z) * 1.75 + 0.6;
@@ -1684,14 +2033,14 @@ function mount3D(el, modelo, exId) {
     const ease = x => 0.5 - 0.5 * Math.cos(2 * Math.PI * x), p = ease((st.t % T) / T), p2 = ease(((st.t + T / 2) % T) / T);
     const pose = st.anim.f(p, st.t, p2), out = applyPose(st.person, pose); st.props.update(pose, out);
   }
-  setup(exId);
+  setup(exId, hi);
   let raf = 0, last = performance.now(), tt = 0;
   const loop = now => { raf = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; tt += dt; ring.material.opacity = 0.35 + Math.sin(tt * 2) * 0.15; frame(dt); ctl.update(); renderer.render(scene, cam); };
   raf = requestAnimationFrame(loop);
   const ro = new ResizeObserver(() => { const W = el.clientWidth, H = el.clientHeight; if (!W || !H) return; renderer.setSize(W, H); cam.aspect = W / H; cam.updateProjectionMatrix(); }); ro.observe(el);
   ctx = { renderer, scene, ro, raf: () => raf, ctl, setup };
 }
-function setExercise3D(exId) { if (ctx) ctx.setup(exId); }
+function setExercise3D(exId, hi) { if (ctx) ctx.setup(exId, hi); }
 function unmount3D() {
   if (!ctx) return; cancelAnimationFrame(ctx.raf()); ctx.ro.disconnect(); ctx.ctl.dispose();
   ctx.scene.traverse(o => { if (o.geometry && o.geometry !== unitCyl) o.geometry.dispose(); }); ctx.renderer.dispose(); ctx.renderer.domElement.remove(); ctx = null;
@@ -1703,7 +2052,7 @@ async function thumbs(list) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(W, H);
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
   for (const m of list) {
-    const scene = new THREE.Scene(); lights(scene, 1.1);
+    const scene = new THREE.Scene(); lights(scene, 1.1); try { scene.environment = envOf(renderer); scene.environmentIntensity = 0.55; } catch { /* nada */ }
     const g = new THREE.Group(), a = m.ex && ANIM[m.ex]; BUILD[m.modelo](g, !!a); scene.add(g);
     if (a) { const pr = makePerson(a.hi); scene.add(pr.g); const pose = a.f(0.55, 0.3, 0.2); const props = makeProps(scene, a); props.update(pose, applyPose(pr, pose)); }
     const bb = new THREE.Box3().setFromObject(scene), s = bb.getSize(V()), c = bb.getCenter(V()), d = Math.max(s.x, s.y, s.z) * 1.45 + 0.4;
@@ -1715,11 +2064,12 @@ async function thumbs(list) {
 }
 
 // Imagen fija de un ejercicio en un punto del movimiento (para pruebas)
-function still(exId, p, W = 300, H = 300, view = 0) {
+function still(exId, p, W = 300, H = 300, view = 0, hi) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(W, H); renderer.setClearColor(0x10141a);
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene(); lights(scene, 1.1); const a = ANIM[exId], g = new THREE.Group(); BUILD[a.eq](g, true); scene.add(g);
-  const pr = makePerson(a.hi); scene.add(pr.g); const pose = a.f(p, p * (a.cyc || 1), 1 - p); makeProps(scene, a).update(pose, applyPose(pr, pose));
+  try { scene.environment = envOf(renderer); scene.environmentIntensity = 0.55; } catch { /* nada */ }
+  const pr = makePerson(hi || a.hi); scene.add(pr.g); const pose = a.f(p, p * (a.cyc || 1), 1 - p); makeProps(scene, a).update(pose, applyPose(pr, pose));
   const bb = new THREE.Box3().setFromObject(scene), s = bb.getSize(V()), c = bb.getCenter(V()), d = Math.max(s.x, s.y, s.z) * 1.3 + 0.4;
   const cam = new THREE.PerspectiveCamera(36, W / H, 0.05, 50);
   if (view === 0) cam.position.set(c.x + d, c.y + d * 0.2, c.z); else cam.position.set(c.x + d * 0.7, c.y + d * 0.35, c.z + d * 0.7);
@@ -2117,6 +2467,7 @@ function bindExSearch() {
     grid.hidden = true;
     res.innerHTML = `<div class="card">${l.map(o => `<div class="rk" data-act="mach" data-id="${o.id}"><div class="grow"><b>${esc(o.nombre)}</b><div class="tiny muted">${esc(o.musculos.slice(0, 3).join(', '))} · ${esc(eqOf(o.id)?.nombre || '')}</div></div>${ico('caret', 's')}</div>`).join('') || '<div class="empty">No encuentro ese ejercicio.</div>'}</div>`; };
 }
+const a3 = id => (ANIM[id] ? id : animId(id)), hi3 = id => regionsOf(exOf(id));
 const liftsOf = (u, m) => S.lifts.filter(l => l.usuario === u && l.maquina === m).sort((a, b) => a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : (a.creado < b.creado ? -1 : 1));
 const bestOf = (u, m) => liftsOf(u, m).reduce((b, l) => !b || e1rm(l.kg, l.reps) > e1rm(b.kg, b.reps) ? l : b, null);
 const bodyW = u => { const ws = S.weights.filter(w => w.usuario === u); return ws.length ? ws[ws.length - 1].kg : 78; };
@@ -2144,9 +2495,9 @@ function openMachine(id, exId, onClose) {
     <div class="exchips">${eq.ex.map(x => `<button class="chip ${x === cur ? 'acc' : ''}" data-x="${x}">${esc(exOf(x).nombre)}</button>`).join('')}</div>
     <div id="exinfo"></div>`, { full: true, onClose });
   const draw = () => { $('#exinfo').innerHTML = exInfo(cur); bindExInfo(cur); };
-  document.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { cur = b.dataset.x; document.querySelectorAll('[data-x]').forEach(c => c.classList.toggle('acc', c.dataset.x === cur)); setExercise3D(animId(cur)); draw(); });
+  document.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { cur = b.dataset.x; document.querySelectorAll('[data-x]').forEach(c => c.classList.toggle('acc', c.dataset.x === cur)); setExercise3D(a3(cur), hi3(cur)); draw(); });
   draw();
-  requestAnimationFrame(() => { try { mount3D($('#stage'), eq.modelo, animId(cur)); } catch { $('#stage').innerHTML = '<div class="empty">Tu móvil no puede mostrar el 3D.</div>'; } });
+  requestAnimationFrame(() => { try { mount3D($('#stage'), eq.modelo, a3(cur), hi3(cur)); } catch { $('#stage').innerHTML = '<div class="empty">Tu móvil no puede mostrar el 3D.</div>'; } });
 }
 function exInfo(id) {
   const e = exOf(id), kg = e.tipo === 'kg', mine = liftsOf(uid, id), last = mine[mine.length - 1], c = coachFor(id);
