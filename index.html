@@ -380,6 +380,12 @@ details.day[open] summary .ico{transform:rotate(90deg)}
 /* v7: separador de mensajes nuevos en el chat */
 .newsep{display:flex;align-items:center;gap:10px;margin:14px 0 8px;color:var(--acc2);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .newsep::before,.newsep::after{content:'';flex:1;height:1px;background:rgba(255,122,26,.45)}
+/* v7.3: miniaturas de cada ejercicio */
+img.pkth{width:58px;height:58px;border-radius:12px;object-fit:cover;background:#10141a;flex:none;border:1px solid var(--line2);cursor:pointer}
+.exth{width:64px;height:64px;border-radius:14px;object-fit:cover;background:#10141a;flex:none;border:1px solid var(--line2);cursor:pointer}
+.seebtn{flex:none;padding:0 10px;height:34px;font-size:12.5px;gap:4px}
+.pick .grow{cursor:pointer}
+.card .grow .linkbtn{display:inline-flex;align-items:center;gap:5px;margin:6px 0 0;font-size:13px;text-decoration:none}
 
 </style>
 </head>
@@ -2480,7 +2486,7 @@ function bindExSearch() {
     if (!w.length) { res.innerHTML = ''; grid.hidden = false; return; }
     const l = EXS.filter(o => w.every(x => norm(o.nombre + ' ' + o.musculos.join(' ') + ' ' + o.grupo).includes(x)));
     grid.hidden = true;
-    res.innerHTML = `<div class="card">${l.map(o => `<div class="rk" data-act="mach" data-id="${o.id}"><div class="grow"><b>${esc(o.nombre)}</b><div class="tiny muted">${esc(o.musculos.slice(0, 3).join(', '))} · ${esc(eqOf(o.id)?.nombre || '')}</div></div>${ico('caret', 's')}</div>`).join('') || '<div class="empty">No encuentro ese ejercicio.</div>'}</div>`; };
+    res.innerHTML = `<div class="card">${l.map(o => `<div class="rk" data-act="mach" data-id="${o.id}"><img class="pkth" src="${thumbOf(o.id)}" alt="" loading="lazy"><div class="grow"><b>${esc(o.nombre)}</b><div class="tiny muted">${esc(o.musculos.slice(0, 3).join(', '))} · ${esc(eqOf(o.id)?.nombre || '')}</div></div>${ico('caret', 's')}</div>`).join('') || '<div class="empty">No encuentro ese ejercicio.</div>'}</div>`; };
 }
 const a3 = id => (ANIM[id] ? id : animId(id)), hi3 = id => regionsOf(exOf(id));
 const liftsOf = (u, m) => S.lifts.filter(l => l.usuario === u && l.maquina === m).sort((a, b) => a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : (a.creado < b.creado ? -1 : 1));
@@ -2667,14 +2673,14 @@ function openPlanSetup() {
 }
 function openSwap(x, day) {
   const e = exOf(x), used = S.plan.semana[day].ej, main = e.musculos[0];
-  const opts = EXS.filter(o => o.id !== x && !used.includes(o.id) && (o.grupo === e.grupo || o.musculos.includes(main)))
-    .map(o => ({ ...o, mismo: o.musculos[0] === main, score: (o.musculos[0] === main ? 10 : 0) + o.musculos.filter(m => e.musculos.includes(m)).length }))
+  const opts = EXS.filter(o => o.id !== x && !used.includes(o.id))
+    .map(o => ({ ...o, mismo: o.musculos[0] === main, score: (o.musculos[0] === main ? 10 : 0) + (o.grupo === e.grupo ? 3 : 0) + o.musculos.filter(m => e.musculos.includes(m)).length }))
     .sort((a, b) => b.score - a.score);
   const save = fn => { const pl = JSON.parse(JSON.stringify(S.plan)); fn(pl); run(async () => { await api.savePlan(uid, pl); closeModal(); }, 'Plan actualizado'); };
-  PKG = 'Todo'; exSearchPick('Cambiar ' + esc(e.nombre), opts, id => save(pl => { pl.semana[day].ej = pl.semana[day].ej.map(y => y === x ? id : y); }), null,
-    `<div class="small muted" style="margin-bottom:10px">Primero los que trabajan lo mismo (${esc(main.toLowerCase())}).</div>
-     <button class="btn ghost full" style="margin-bottom:12px" id="exdel">${ico('trash', 's')} Quitar este ejercicio del día</button>`);
-  $('#exdel').onclick = () => { if (used.length <= 1) return toast('El día necesita al menos un ejercicio'); save(pl => { pl.semana[day].ej = pl.semana[day].ej.filter(y => y !== x); }); };
+  exSearchPick('Cambiar ' + esc(e.nombre), opts, id => save(pl => { pl.semana[day].ej = pl.semana[day].ej.map(y => y === x ? id : y); }), null,
+    `<div class="small muted" style="margin-bottom:10px">Salen todos los ejercicios: primero los que trabajan lo mismo (${esc(main.toLowerCase())}). Usa los filtros para cambiar a otro grupo.</div>
+     <button class="btn ghost full" style="margin-bottom:12px" id="exdel">${ico('trash', 's')} Quitar este ejercicio del día</button>`,
+    { after: () => { $('#exdel').onclick = () => { if (used.length <= 1) return toast('El día necesita al menos un ejercicio'); save(pl => { pl.semana[day].ej = pl.semana[day].ej.filter(y => y !== x); }); }; } });
 }
 function openAddEx(day) {
   const used = S.plan.semana[day].ej;
@@ -2728,8 +2734,9 @@ function openLive() {
   const upd = () => { $('#scount').textContent = `${doneN()}/${allN()}`; $('#sbar').style.width = Math.round(100 * doneN() / Math.max(1, allN())) + '%'; };
   const drawAll = () => {
     $('#lex').innerHTML = st.orden.length ? st.orden.map(x => { const e = exOf(x), c = coachFor(x);
-      return `<div class="card" data-ex="${x}"><div class="row" style="margin-bottom:8px"><div class="grow"><b style="font-size:17px">${esc(e.nombre)}</b>
-        <div class="tiny muted">${esc(e.musculos.slice(0, 2).join(', '))} · coach: ${schemeTxt(x, c)}</div></div><button class="x" data-s3="${x}" aria-label="Ver en 3D">${ico('cube', 's')}</button><button class="x" data-rm="${x}" aria-label="Quitar ejercicio">${ico('x', 's')}</button></div><div class="sbox"></div>
+      return `<div class="card" data-ex="${x}"><div class="row" style="margin-bottom:8px"><img class="exth" src="${thumbOf(x)}" alt="" data-s3="${x}"><div class="grow"><b style="font-size:17px">${esc(e.nombre)}</b>
+        <div class="tiny muted">${esc(e.musculos.slice(0, 2).join(', '))} · coach: ${schemeTxt(x, c)}</div>
+        <button class="linkbtn" data-s3="${x}">${ico('cube', 's')} Cómo se hace</button></div><button class="x" data-rm="${x}" aria-label="Quitar ejercicio">${ico('x', 's')}</button></div><div class="sbox"></div>
         <button class="btn sm" data-add="${x}" style="margin-top:8px">${ico('plus', 's')} Serie</button></div>`; }).join('')
       : `<div class="card"><div class="empty" style="padding:14px 6px">${ico('dumbbell', 'l')}<div style="margin-top:8px">Entreno libre: añade los ejercicios que vayas haciendo.</div></div></div>`;
     st.orden.forEach(drawEx); upd();
@@ -2781,20 +2788,27 @@ function finalizeLive(st, fin) {
 // ============================================================ BUSCADOR DE EJERCICIOS
 const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 let PKG = 'Todo';
-function exSearchPick(title, list, onPick, onBack, extra = '') {
-  const rows = l => l.map(o => { const eq = eqOf(o.id), th = THUMBS[eq?.id];
-    return `<div class="rk pick" data-pk="${o.id}" data-q="${esc(norm(o.nombre + ' ' + o.musculos.join(' ') + ' ' + o.grupo + ' ' + (eq?.nombre || '')))}" data-g="${o.grupo}">${th ? `<div class="pkth" style="background-image:url('${th}')"></div>` : `<div class="pkth">${ico('dumbbell', 's')}</div>`}<div class="grow"><b>${esc(o.nombre)}</b>
-      <div class="tiny muted">${esc(o.musculos.slice(0, 2).join(', '))} · ${esc(eq?.nombre || '')}</div>${o.mismo ? '<div class="tiny" style="color:var(--teal2)">Mismo músculo principal</div>' : ''}</div>${ico('caret', 's')}</div>`; }).join('');
-  openModal(`${mh(title)}${extra}<div class="searchbox">${ico('search', 's')}<input class="in" id="pks" placeholder="Buscar: press, remo, glúteo…" autocomplete="off"></div>
+const thumbOf = id => `thumbs/${id}.jpg`;
+function exSearchPick(title, list, onPick, onBack, extra = '', o = {}) {
+  if (!o.keep) PKG = 'Todo';
+  const rows = l => l.map(x => { const eq = eqOf(x.id);
+    return `<div class="rk pick" data-pk="${x.id}" data-q="${esc(norm(x.nombre + ' ' + x.musculos.join(' ') + ' ' + x.grupo + ' ' + (eq?.nombre || '')))}" data-g="${x.grupo}">
+      <img class="pkth" src="${thumbOf(x.id)}" alt="" loading="lazy" data-see="${x.id}"><div class="grow"><b>${esc(x.nombre)}</b>
+      <div class="tiny muted">${esc(x.musculos.slice(0, 2).join(', '))} · ${esc(eq?.nombre || '')}</div>${x.mismo ? '<div class="tiny" style="color:var(--teal2)">Mismo músculo principal</div>' : ''}</div>
+      <button class="btn sm seebtn" data-see="${x.id}" aria-label="Ver cómo se hace">${ico('cube', 's')} Ver</button></div>`; }).join('');
+  openModal(`${mh(title)}${extra}<div class="searchbox">${ico('search', 's')}<input class="in" id="pks" placeholder="Buscar: press, remo, glúteo…" autocomplete="off" value="${esc(o.q || '')}"></div>
     <div class="fchips">${['Todo', ...GROUPS].map(g => `<button class="chip ${g === PKG ? 'acc' : ''}" data-pg="${g}">${g}</button>`).join('')}</div>
+    <div class="tiny muted" style="margin:-2px 0 8px">Toca la imagen o «Ver» para ver cómo se hace; toca el nombre para elegirlo.</div>
     <div id="pklist">${rows(list) || '<div class="empty">No hay más opciones.</div>'}</div><div class="empty" id="pknone" hidden>No encuentro ese ejercicio.</div>`, { full: true, onClose: onBack });
   const filt = () => { const q = norm($('#pks').value).trim().split(/\s+/).filter(Boolean); let n = 0;
     document.querySelectorAll('#pklist [data-pk]').forEach(r => { const ok = (PKG === 'Todo' || r.dataset.g === PKG) && q.every(w => r.dataset.q.includes(w)); r.hidden = !ok; if (ok) n++; });
     $('#pknone').hidden = n > 0; };
   $('#pks').oninput = filt;
   document.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { PKG = b.dataset.pg; document.querySelectorAll('[data-pg]').forEach(c => c.classList.toggle('acc', c.dataset.pg === PKG)); filt(); });
-  document.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { $('#modal')._onClose = null; onPick(b.dataset.pk); });
-  filt();
+  document.querySelectorAll('[data-pk]').forEach(b => b.onclick = ev => { if (ev.target.closest('[data-see]')) return; $('#modal')._onClose = null; onPick(b.dataset.pk); });
+  document.querySelectorAll('[data-see]').forEach(b => b.onclick = ev => { ev.stopPropagation(); const q = $('#pks').value, id = b.dataset.see; $('#modal')._onClose = null; closeModal();
+    openMachine(id, id, () => setTimeout(() => exSearchPick(title, list, onPick, onBack, extra, { ...o, q, keep: true }), 30)); });
+  filt(); o.after?.();
 }
 
 // ============================================================ TIEMPO EN EL GYM
@@ -3024,7 +3038,7 @@ function vGroup() {
   <div class="card"><h2>${ico('book', 's')} Normas</h2><div class="small dim" style="white-space:pre-line;line-height:1.55">${esc(s.normas)}</div></div>
   ${cap ? `<button class="btn full" style="margin-bottom:12px" data-act="settings">${ico('gear', 's')} Ajustes del capitán</button>` : ''}
   <button class="btn ghost full" data-act="logout">${ico('logout', 's')} ${DEMO ? 'Reiniciar la demo' : 'Cerrar sesión'}</button>
-  <div class="tiny muted" style="text-align:center;margin-top:14px">GYM Club · v7.2</div>`;
+  <div class="tiny muted" style="text-align:center;margin-top:14px">GYM Club · v7.3</div>`;
 }
 // Fuerza relativa: lo que mueves (1RM estimado) dividido entre lo que pesas
 const relTxt = r => `${r.toFixed(2).replace('.', ',')}×`;
