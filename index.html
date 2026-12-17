@@ -263,6 +263,23 @@ details.day summary::-webkit-details-marker{display:none}
 .card.prueba .row>.ico{color:var(--teal2);width:26px;height:26px;flex:none}
 .nofoto{display:block;margin-top:6px;font-size:12px;font-weight:700;color:var(--acc2)}
 
+/* v4: pestañas de Entreno, días de la semana y entreno de hoy */
+.subtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+.subtabs button{height:50px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink2);font-size:15px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;line-height:1}
+.subtabs button .ico{width:20px;height:20px;flex:none}
+.subtabs button.on{background:linear-gradient(135deg,#FF8A2A,#FF6A00);color:#1A0B00;border-color:transparent;box-shadow:0 10px 26px -12px rgba(255,122,26,.9)}
+.big2{display:block;font-size:22px;font-weight:800;margin:4px 0 2px;letter-spacing:-.01em}
+.todaycard.rest{border-color:rgba(25,194,176,.35)}
+.exlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.exlist span{font-size:12.5px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--ink2)}
+.week7{display:flex;gap:5px;margin-top:8px}.week7 span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(255,255,255,.05);color:var(--ink3)}
+.week7 span.on{background:var(--acc);color:#1A0B00}.week7 span.hoy{box-shadow:0 0 0 2px var(--teal2) inset}
+.wdpick{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wdpick button{height:46px;border-radius:13px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink2);font-weight:800;font-size:15px;cursor:pointer}
+.wdpick button.on{background:var(--acc);color:#1A0B00;border-color:transparent}
+details.day summary .ico{width:14px;height:14px;vertical-align:-2px;transition:transform .2s}
+details.day[open] summary .ico{transform:rotate(90deg)}
+
 </style>
 </head>
 <body>
@@ -517,7 +534,13 @@ const TPL = {
     5: [D('Día A', ['prensa', 'contractor', 'jalon', 'extension', 'femoral', 'plancha']), D('Día B', ['press_mancuernas', 'remo', 'laterales', 'curl', 'crunch', 'cinta']), D('Día C', ['sentadilla', 'banca', 'jalon', 'triceps', 'plancha']), D('Cardio suave', ['cinta', 'bici', 'crunch']), D('Día D', ['zancadas', 'remo', 'militar', 'martillo', 'plancha'])],
   },
 };
-const makePlan = (goal, dias) => ({ objetivo: goal, dias, semana: JSON.parse(JSON.stringify(TPL[goal]?.[dias] || TPL.forma[3])), hechos: [], creado: isoDay() });
+// wd: días de la semana que va (1 = lunes … 7 = domingo). Se reparten las rutinas por esos días.
+const makePlan = (goal, wd) => {
+  if (typeof wd === 'number') wd = { 1: [1], 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 4, 5] }[wd] || [1, 3, 5];
+  wd = [...new Set(wd)].sort((a, b) => a - b); const n = wd.length, T = TPL[goal] || TPL.forma;
+  const base = T[Math.min(5, Math.max(2, n))], days = Array.from({ length: n }, (_, i) => base[i % base.length]);
+  return { objetivo: goal, dias: n, semana: JSON.parse(JSON.stringify(days)).map((d, i) => ({ ...d, wd: wd[i] })), hechos: [], creado: isoDay() };
+};
 const swaps = exId => { const e = machine(exId); return EXS.filter(x => x.grupo === e?.grupo && x.id !== exId); };
 
 // ---------- reglas del reto ----------
@@ -1409,6 +1432,7 @@ function vHome() {
 
   ${pruebaCard()}
   ${installCard()}
+  ${homePlanCard()}
   ${activeCena() ? cenaCard(activeCena()) : ''}
   ${todayW ? `<div class="card"><div class="row">${ico('check', 'l')}<div class="grow"><b>Hoy ya has sumado</b><div class="small muted">${todayW.tipo === 'correr' ? 'Carrera' : 'Gym'} · ${stLabel(todayW)}</div></div>
       <div class="ph" data-act="photo" data-src="${esc(urls[todayW.foto] || '')}" style="background-image:url('${esc(urls[todayW.foto] || '')}')"></div></div></div>`
@@ -1650,9 +1674,9 @@ async function cenaAction(a, id, t) {
 let FILTER = 'Todo';
 const exOf = id => machine(id);
 const eqOf = id => EQUIP.find(e => e.id === id) || EQUIP.find(e => e.ex.includes(id));
-function vMachines() {
+function vMachines(embedded) {
   const list = EQUIP.filter(e => FILTER === 'Todo' || e.ex.some(x => exOf(x).grupo === FILTER));
-  return `<div class="top"><div class="grow"><div class="sub">${EXS.length} ejercicios · ${EQUIP.length} máquinas · en 3D</div><h1>Ejercicios</h1></div></div>
+  return `${embedded ? `<div class="small muted" style="margin:0 2px 10px">${EXS.length} ejercicios en ${EQUIP.length} máquinas. Toca una para ver a la persona en 3D haciéndolo bien.</div>` : `<div class="top"><div class="grow"><div class="sub">${EXS.length} ejercicios · ${EQUIP.length} máquinas · en 3D</div><h1>Ejercicios</h1></div></div>`}
   <div class="fchips">${['Todo', ...GROUPS].map(g => `<button class="chip ${g === FILTER ? 'acc' : ''}" data-act="filter" data-id="${g}">${g}</button>`).join('')}</div>
   <div class="grid2">${list.map(e => { const gs = [...new Set(e.ex.map(x => exOf(x).grupo))];
     return `<div class="mach" data-act="mach" data-id="${e.id}"><div class="thumb" style="${THUMBS[e.id] ? `background-image:url('${THUMBS[e.id]}')` : ''}"></div>
@@ -1739,30 +1763,59 @@ function saveSets(id, sets, after, msg = 'Series guardadas') {
 
 // ============================================================ MI PLAN
 const weekStart = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return isoDay(d); };
-const nextDay = pl => pl.hechos.length ? (pl.hechos[pl.hechos.length - 1].dia + 1) % pl.semana.length : 0;
 const schemeTxt = (id, c) => `${c.sets} × ${c.reps}${c.unit === 's' ? ' s' : c.unit === 'min' ? ' min' : ''}${c.kg ? ` · ${fmtKg(c.kg)}` : ''}`;
+const DOWS = ['', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'], DOW1 = ['', 'L', 'M', 'X', 'J', 'V', 'S', 'D'];
+const isoDow = (d = new Date()) => (d.getDay() + 6) % 7 + 1;
+const DEF_WD = { 1: [1], 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 4, 5], 6: [1, 2, 3, 4, 5, 6], 7: [1, 2, 3, 4, 5, 6, 7] };
+const wdOf = pl => (pl.semana.every(d => d.wd) ? pl.semana.map(d => d.wd) : (DEF_WD[pl.semana.length] || DEF_WD[3]).slice(0, pl.semana.length));
+// Qué toca hoy según los días elegidos: entreno de hoy, o descanso y cuándo es el siguiente
+function todayPlan(pl) {
+  const wd = wdOf(pl), t = isoDow(), idx = wd.indexOf(t), done = pl.hechos.some(h => h.fecha === M.today);
+  let nx = wd.findIndex(w => w > t); if (nx < 0) nx = 0;
+  const gap = ((wd[nx] - t + 7) % 7) || 7;
+  return { wd, idx, done, next: nx, nextWhen: gap === 1 ? 'mañana' : `el ${DOWS[wd[nx]].toLowerCase()}` };
+}
+const dayLabel = (pl, i) => `Día ${i + 1} · ${DOWS[wdOf(pl)[i]]}`;
 let SUB = 'plan';
 function vEntreno() {
-  const seg = `<div class="seg big" style="margin:2px 0 14px"><button class="${SUB === 'plan' ? 'on' : ''}" data-act="sub" data-id="plan">${ico('list', 's')} Mi plan</button><button class="${SUB === 'ej' ? 'on' : ''}" data-act="sub" data-id="ej">${ico('dumbbell', 's')} Ejercicios 3D</button></div>`;
-  return seg + (SUB === 'ej' ? vMachines() : vPlan());
+  const tabs = `<div class="top"><div class="grow"><div class="sub">Tu plan y la técnica de cada ejercicio</div><h1>Entreno</h1></div></div>
+    <div class="subtabs" role="tablist"><button role="tab" class="${SUB === 'plan' ? 'on' : ''}" data-act="sub" data-id="plan">${ico('list')}<span>Mi plan</span></button>
+    <button role="tab" class="${SUB === 'ej' ? 'on' : ''}" data-act="sub" data-id="ej">${ico('cube')}<span>Ejercicios 3D</span></button></div>`;
+  return tabs + (SUB === 'ej' ? vMachines(true) : vPlan());
+}
+function sessionCard(pl, compact) {
+  const g = GOALS[pl.objetivo], tp = todayPlan(pl);
+  if (tp.idx >= 0 && !tp.done) { const day = pl.semana[tp.idx];
+    return `<div class="card glow todaycard"><div class="tag">Hoy te toca</div>
+      <b class="big2">${esc(dayLabel(pl, tp.idx))}</b><div class="small muted">${esc(day.nombre)} · ${plural(day.ej.length, 'ejercicio', 'ejercicios')} · descanso ${g.rest} s</div>
+      ${compact ? `<div class="exlist">${day.ej.map(x => `<span>${esc(exOf(x)?.nombre || x)}</span>`).join('')}</div>` : day.ej.map(x => exRow(x, tp.idx)).join('')}
+      <button class="btn pri full" style="margin-top:12px;height:54px" data-act="session" data-id="${tp.idx}">${ico('dumbbell')} Empezar la sesión</button></div>`; }
+  const nd = pl.semana[tp.next];
+  return `<div class="card todaycard rest"><div class="tag">${tp.done ? 'Sesión de hoy hecha ✅' : 'Hoy descansas 😴'}</div>
+    <b class="big2">Próximo: ${esc(tp.nextWhen)}</b><div class="small muted">${esc(dayLabel(pl, tp.next))} · ${esc(nd.nombre)}</div>
+    ${tp.done ? '' : `<button class="btn full" style="margin-top:12px" data-act="session" data-id="${tp.next}">Adelantar el ${esc(dayLabel(pl, tp.next).toLowerCase())}</button>`}</div>`;
+}
+function homePlanCard() {
+  if (!S.plan) return `<div class="card glow"><div class="row">${ico('list')}<div class="grow"><b style="font-size:17px">Tu plan de entreno</b>
+    <div class="small muted">Elige objetivo y qué días vas, o te monto uno ya hecho.</div></div></div>
+    <div class="grid2" style="margin-top:12px"><button class="btn pri" data-act="planset">Crear mi plan</button><button class="btn" data-act="planauto">${ico('bolt', 's')} Automático</button></div></div>`;
+  return sessionCard(S.plan, true);
 }
 function vPlan() {
   const pl = S.plan;
-  if (!pl) return `<div class="top"><div class="grow"><div class="sub">Tu entrenador de bolsillo</div><h1>Mi plan</h1></div></div>
-    <div class="card glow"><h2>${ico('target', 's')} ¿Qué quieres conseguir?</h2>
-      <div class="small dim" style="margin-bottom:12px">Elige un objetivo y los días que puedes ir. Te monto la semana con los ejercicios, las series y los kilos para empezar.</div>
-      <button class="btn pri full" data-act="planset">${ico('bolt', 's')} Crear mi plan</button></div>
+  if (!pl) return `<div class="card glow"><h2>${ico('target', 's')} ¿Qué quieres conseguir?</h2>
+      <div class="small dim" style="margin-bottom:12px">Elige un objetivo y qué días de la semana vas. Te monto la semana con los ejercicios, las series y los kilos para empezar.</div>
+      <button class="btn pri full" data-act="planset">${ico('bolt', 's')} Crear mi plan</button>
+      <button class="btn full" style="margin-top:8px" data-act="planauto">Hazlo tú automático</button></div>
     ${progressBody()}`;
-  const g = GOALS[pl.objetivo], nx = nextDay(pl), wk = pl.hechos.filter(h => h.fecha >= weekStart()).length, doneToday = pl.hechos.some(h => h.fecha === M.today);
-  const day = pl.semana[nx];
-  return `<div class="top"><div class="grow"><div class="sub">${esc(g.t)} · ${pl.dias} días/sem.</div><h1>Mi plan</h1></div><button class="x" data-act="planset" aria-label="Cambiar plan">${ico('edit', 's')}</button></div>
-  <div class="grid2" style="margin-bottom:12px"><div class="stat"><b>${wk}/${pl.dias}</b><span>sesiones esta semana</span></div><div class="stat"><b>${pl.hechos.length}</b><span>sesiones desde que empezaste</span></div></div>
-  <div class="card glow"><div class="tag">${doneToday ? 'Hoy ya has entrenado · la próxima' : 'Hoy toca'}</div>
-    <div class="row" style="margin:6px 0 10px"><div class="grow"><b style="font-size:22px">Día ${String.fromCharCode(65 + nx)} · ${esc(day.nombre)}</b><div class="small muted">${plural(day.ej.length, 'ejercicio', 'ejercicios')} · descanso ${g.rest} s entre series</div></div></div>
-    ${day.ej.map(x => exRow(x, nx)).join('')}
-    <button class="btn pri full" style="margin-top:12px;height:54px" data-act="session" data-id="${nx}">${ico('dumbbell')} Empezar la sesión</button></div>
-  <div class="card"><h2>${ico('clock', 's')} Tu semana</h2>
-    ${pl.semana.map((d, i) => `<details class="day" ${i === nx ? '' : ''}><summary><span class="dl ${i === nx ? 'on' : ''}">${String.fromCharCode(65 + i)}</span><b class="grow">${esc(d.nombre)}</b><span class="small muted">${d.ej.length} ej.</span></summary>
+  const g = GOALS[pl.objetivo], wd = wdOf(pl), tp = todayPlan(pl), wk = pl.hechos.filter(h => h.fecha >= weekStart()).length;
+  return `<div class="card"><div class="row"><div class="grow"><div class="tag">Tu plan</div><b style="font-size:18px">${esc(g.t)}</b>
+      <div class="week7">${[1, 2, 3, 4, 5, 6, 7].map(d => `<span class="${wd.includes(d) ? 'on' : ''} ${d === isoDow() ? 'hoy' : ''}">${DOW1[d]}</span>`).join('')}</div></div>
+      <button class="btn sm" data-act="planset">${ico('edit', 's')} Cambiar</button></div>
+    <div class="grid2" style="margin-top:12px"><div class="stat"><b>${wk}/${wd.length}</b><span>sesiones esta semana</span></div><div class="stat"><b>${pl.hechos.length}</b><span>sesiones en total</span></div></div></div>
+  ${sessionCard(pl, false)}
+  <div class="card"><h2>${ico('clock', 's')} Tu semana <span class="r small muted">toca un día para verlo</span></h2>
+    ${pl.semana.map((d, i) => `<details class="day"><summary><span class="dl ${i === tp.idx ? 'on' : ''}">${i + 1}</span><span class="grow"><b>${DOWS[wd[i]]}</b><span class="small muted"> · ${esc(d.nombre)}</span></span><span class="small muted">${d.ej.length} ej. ${ico('caret', 's')}</span></summary>
       ${d.ej.map(x => exRow(x, i)).join('')}<button class="btn sm" style="margin-top:8px" data-act="session" data-id="${i}">Hacer este día</button></details>`).join('')}
   </div>
   <div class="tiny muted" style="margin:-2px 4px 16px">Los kilos los calcula la app con tus marcas, tu peso y tu nivel, y suben cuando completas todas las repeticiones. Son orientativos: no sustituyen a un entrenador.</div>
@@ -1770,24 +1823,26 @@ function vPlan() {
 }
 function exRow(x, day) {
   const e = exOf(x); if (!e) return ''; const c = coachFor(x);
-  return `<div class="rk exrow"><div class="grow" data-act="mach" data-id="${x}"><b>${esc(e.nombre)}</b><div class="tiny muted">${schemeTxt(x, c)}${e.mano && c.kg ? ' por mano' : ''}</div></div>
+  return `<div class="rk exrow"><div class="grow" data-act="mach" data-id="${x}"><b>${esc(e.nombre)}</b><div class="tiny muted">${schemeTxt(x, c)}${e.mano && c.kg ? ' por mano' : ''} · <span style="color:var(--teal2)">ver en 3D</span></div></div>
     <button class="x" data-act="swap" data-id="${x}" data-d="${day}" aria-label="Cambiar ejercicio">${ico('swap', 's')}</button></div>`;
 }
 function openPlanSetup() {
-  let goal = S.plan?.objetivo || 'musculo', dias = S.plan?.dias || 3;
+  let goal = S.plan?.objetivo || 'musculo', wd = S.plan ? wdOf(S.plan) : [1, 3, 5];
   const html = () => `${mh(S.plan ? 'Cambiar plan' : 'Crear mi plan')}
-    <label class="f">Objetivo</label>
+    <label class="f">1 · Objetivo</label>
     <div class="goals">${Object.entries(GOALS).map(([k, g]) => `<button class="goal ${k === goal ? 'on' : ''}" data-g="${k}">${ico(g.icon)}<b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join('')}</div>
-    <label class="f">Días por semana</label><div class="seg">${[2, 3, 4, 5].map(n => `<button class="${n === dias ? 'on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
+    <label class="f">2 · ¿Qué días vas al gym?</label>
+    <div class="wdpick">${[1, 2, 3, 4, 5, 6, 7].map(d => `<button class="${wd.includes(d) ? 'on' : ''}" data-w="${d}" aria-label="${DOWS[d]}">${DOW1[d]}</button>`).join('')}</div>
+    <div class="small muted" style="margin-top:8px">${wd.length ? `${plural(wd.length, 'día', 'días')} de entreno: ${wd.map(d => DOWS[d].toLowerCase()).join(', ')}. El resto, descanso.` : 'Marca al menos un día.'}</div>
     <div class="small muted" style="margin-top:10px">Nivel: <b style="color:var(--ink)">${esc(me().nivel || 'intermedio')}</b> · peso: <b style="color:var(--ink)">${String(bodyW(uid)).replace('.', ',')} kg</b>. Lo cambias en tu perfil y en el pesaje.</div>
     ${S.plan ? '<div class="small" style="color:var(--acc2);margin-top:10px">Al cambiarlo empieza una semana nueva. Tus marcas se quedan.</div>' : ''}
-    <button class="btn pri full" style="margin-top:16px;height:52px" id="pgo">${ico('check', 's')} ${S.plan ? 'Guardar el plan' : 'Crear mi plan'}</button>
+    <button class="btn pri full" style="margin-top:16px;height:52px" id="pgo" ${wd.length ? '' : 'disabled'}>${ico('check', 's')} ${S.plan ? 'Guardar el plan' : 'Crear mi plan'}</button>
     ${S.plan ? `<button class="btn ghost full" style="margin-top:8px" id="pdel">${ico('trash', 's')} Quitar el plan</button>` : ''}`;
   openModal(html());
-  const bind = () => { const sh = $('#modal .sheet');
-    sh.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { goal = b.dataset.g; sh.innerHTML = '<div class="grab"></div>' + html(); bind(); });
-    sh.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { dias = +b.dataset.n; sh.innerHTML = '<div class="grab"></div>' + html(); bind(); });
-    $('#pgo').onclick = () => run(async () => { await api.savePlan(uid, makePlan(goal, dias)); closeModal(); tab = 'plan'; }, 'Plan listo 💪');
+  const bind = () => { const sh = $('#modal .sheet'), redraw = () => { sh.innerHTML = '<div class="grab"></div>' + html(); bind(); };
+    sh.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { goal = b.dataset.g; redraw(); });
+    sh.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const d = +b.dataset.w; wd = wd.includes(d) ? wd.filter(x => x !== d) : [...wd, d].sort(); redraw(); });
+    $('#pgo').onclick = () => { if (!wd.length) return toast('Marca al menos un día'); run(async () => { await api.savePlan(uid, makePlan(goal, wd)); closeModal(); tab = 'plan'; SUB = 'plan'; }, 'Plan listo 💪'); };
     if ($('#pdel')) $('#pdel').onclick = () => run(async () => { await api.delPlan(uid); closeModal(); }, 'Plan quitado'); };
   bind();
 }
@@ -1805,7 +1860,7 @@ function openSession(day) {
     return [x, Array.from({ length: c.sets }, () => ({ kg: c.kg || 0, reps: r, done: false }))]; })) };
   const save = () => { try { localStorage.setItem(key, JSON.stringify(st)); } catch { /* sin espacio */ } };
   const doneN = () => Object.values(st.ex).flat().filter(s => s.done).length, allN = () => Object.values(st.ex).flat().length;
-  openModal(`${mh(`Día ${String.fromCharCode(65 + day)} · ${esc(d.nombre)}`)}
+  openModal(`${mh(`${esc(dayLabel(pl, day))} · ${esc(d.nombre)}`)}
     <div class="card"><div class="row"><div class="grow"><div class="tag">Progreso de la sesión</div><div class="bar" style="height:8px;margin-top:8px"><i id="sbar"></i></div></div><b class="num" id="scount" style="font-size:20px"></b></div>
       <div class="tiny muted" style="margin-top:8px">Marca cada serie al acabarla. Cambia los kilos si te sobran o te faltan repeticiones.</div></div>
     ${d.ej.map(x => { const e = exOf(x), c = coachFor(x); return `<div class="card" data-ex="${x}"><div class="row" style="margin-bottom:8px"><div class="grow"><b style="font-size:17px">${esc(e.nombre)}</b>
@@ -2045,7 +2100,8 @@ document.addEventListener('click', e => {
       <button class="btn bad full" data-act="msgdel" data-id="${m.id}">${ico('trash', 's')} Borrar para todos</button>`); }
   if (a === 'msgdel') return run(async () => { await api.delMsg(id); closeModal(); }, 'Mensaje borrado');
   if (['cena', 'cvote', 'cdel', 'cadd', 'cconfirm', 'cenareopen', 'clugar'].includes(a)) return cenaAction(a, id, t);
-  if (a === 'planset') return openPlanSetup();
+  if (a === 'planset') { if ($('#modal').classList.contains('on')) closeModal(); return openPlanSetup(); }
+  if (a === 'planauto') return run(async () => { await api.savePlan(uid, makePlan(me().objetivo_plan || 'musculo', [1, 3, 5])); tab = 'plan'; SUB = 'plan'; }, 'Plan automático listo: lunes, miércoles y viernes 💪');
   if (a === 'swap') return openSwap(id, +t.dataset.d);
   if (a === 'session') return openSession(+id);
   if (a === 'takereto') return run(async () => { await api.addReto(uid, { maquina: id, objetivo_kg: +t.dataset.kg, reps: +t.dataset.r, limite: t.dataset.l }); closeModal(); setTimeout(() => openMachine(id, id), 50); }, 'Reto aceptado 💪');
