@@ -377,6 +377,9 @@ details.day[open] summary .ico{transform:rotate(90deg)}
 .viewer img{max-height:86vh;object-fit:contain}
 .subtabs{grid-template-columns:1fr 1fr 1fr}
 .subtabs button{font-size:14px;gap:6px}
+/* v7: separador de mensajes nuevos en el chat */
+.newsep{display:flex;align-items:center;gap:10px;margin:14px 0 8px;color:var(--acc2);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.newsep::before,.newsep::after{content:'';flex:1;height:1px;background:rgba(255,122,26,.45)}
 
 </style>
 </head>
@@ -2293,7 +2296,7 @@ function openTrain() {
 }
 
 // ============================================================ CHAT DEL GRUPO
-let DRAFT = '', CHAT_PHOTO = null, SEEN_KEY = '';
+let DRAFT = '', CHAT_PHOTO = null, SEEN_KEY = '', CHAT_FROM = null, CHAT_ENTER = false, KEEP_BOTTOM = true;
 const hhmm = iso => new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
 const dayLbl = iso => { const d = isoDay(new Date(iso)), t = M.today; if (d === t) return 'Hoy'; if (d === isoDay(addDays(new Date(), -1))) return 'Ayer';
   return new Date(iso).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }); };
@@ -2311,12 +2314,14 @@ function unread() { const s = seen(); if (!s) return 0; return timeline().filter
 function vChat() {
   const items = timeline(), act = activeCena();
   let lastDay = '', prevU = '';
+  let newDone = !CHAT_FROM;
   const rows = items.map(x => {
-    const dl = dayLbl(x.t), sep = dl !== lastDay ? `<div class="daysep"><span>${esc(dl)}</span></div>` : ''; if (sep) prevU = ''; lastDay = dl;
+    const dl = dayLbl(x.t); let sep = dl !== lastDay ? `<div class="daysep"><span>${esc(dl)}</span></div>` : ''; if (sep) prevU = ''; lastDay = dl;
+    if (!newDone && x.u && x.u !== uid && x.t > CHAT_FROM) { newDone = true; sep = `<div class="newsep" id="newsep"><span>Mensajes nuevos</span></div>` + sep; prevU = ''; }
     if (x.k === 'm') { const m = x.m, mine = m.usuario === uid, p = prof(m.usuario), cont = prevU === m.usuario; prevU = m.usuario; const u = m.foto ? (urls[m.foto] || '') : '';
       return `${sep}<div class="msg ${mine ? 'me' : ''} ${cont ? 'cont' : ''}">${mine ? '' : (cont ? '<div class="avsp"></div>' : `<span data-act="who" data-id="${p.id}">${av(p, 's')}</span>`)}
         <div class="bub" ${mine || me().capitan ? `data-act="msgmenu" data-id="${m.id}"` : ''}>${!mine && !cont ? `<b class="who" style="color:${colorOf(p)}">${esc(name(p))}</b>` : ''}
-        ${m.foto ? `<img class="mphi" data-act="photo" data-src="${esc(u)}" src="${esc(u)}" alt="Foto" loading="lazy">` : ''}${m.texto ? `<div class="tx">${esc(m.texto)}</div>` : ''}${saysTrained(m.texto) && isoDay(new Date(m.creado)) === M.today && !hasToday(m.usuario) ? `<span class="nofoto"${mine ? ' data-act="train"' : ''}>📸 ${mine ? 'Sube tu foto para que cuente' : 'Sin foto todavía: no suma'}</span>` : ''}<span class="tm">${hhmm(m.creado)}</span></div></div>`; }
+        ${m.foto ? `<img class="mphi" data-act="photo" data-src="${esc(u)}" src="${esc(u)}" alt="Foto">` : ''}${m.texto ? `<div class="tx">${esc(m.texto)}</div>` : ''}${saysTrained(m.texto) && isoDay(new Date(m.creado)) === M.today && !hasToday(m.usuario) ? `<span class="nofoto"${mine ? ' data-act="train"' : ''}>📸 ${mine ? 'Sube tu foto para que cuente' : 'Sin foto todavía: no suma'}</span>` : ''}<span class="tm">${hhmm(m.creado)}</span></div></div>`; }
     prevU = '';
     if (x.k === 'w') { const w = x.w, p = prof(w.usuario), u = urls[w.foto] || '', ua = urls[w.foto_app] || '';
       const can = w.usuario !== uid && w.open && (w.st === 'pendiente' || w.st === 'disputa'), my = S.votes.find(v => v.entreno === w.id && v.votante === uid);
@@ -2346,7 +2351,13 @@ function afterChat(stick) {
   cin.oninput = () => { DRAFT = cin.value; grow(); }; grow();
   cin.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && matchMedia('(hover:hover)').matches) { e.preventDefault(); sendChat(); } };
   $('#cfile').onchange = async e => { const f = e.target.files[0]; if (!f) return; const blob = await shrink(f); CHAT_PHOTO = { blob, url: URL.createObjectURL(blob) }; render(); };
-  if (stick) v.scrollTop = v.scrollHeight;
+  const toBottom = () => { v.scrollTop = v.scrollHeight; };
+  if (CHAT_ENTER) { CHAT_ENTER = false; const ns = $('#newsep');
+    if (ns) { KEEP_BOTTOM = false; const pin = v.querySelector('.pin'); v.scrollTop = Math.max(0, ns.offsetTop - (pin ? pin.offsetHeight + 24 : 20)); } else { KEEP_BOTTOM = true; toBottom(); } }
+  else if (stick) { KEEP_BOTTOM = true; toBottom(); }
+  v.onscroll = () => { if (tab === 'chat') KEEP_BOTTOM = v.scrollHeight - v.scrollTop - v.clientHeight < 140; };
+  v.querySelectorAll('img').forEach(im => { if (!im.complete) im.addEventListener('load', () => { if (tab === 'chat' && KEEP_BOTTOM) toBottom(); }, { once: true }); });
+  requestAnimationFrame(() => { if (tab === 'chat' && KEEP_BOTTOM) toBottom(); });
   try { localStorage.setItem(SEEN_KEY, new Date().toISOString()); } catch { /* nada */ }
   badge();
 }
@@ -3169,7 +3180,7 @@ function renderJoin() {
 // ============================================================ EVENTOS
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act],[data-tab]'); if (!t) return;
-  if (t.dataset.tab) { if (t.dataset.tab === 'train') return openTrain(); tab = t.dataset.tab; view().scrollTop = 0; return render(); }
+  if (t.dataset.tab) { if (t.dataset.tab === 'train') return openTrain(); if (t.dataset.tab === 'chat') { CHAT_FROM = unread() ? seen() : null; CHAT_ENTER = true; } tab = t.dataset.tab; view().scrollTop = 0; return render(); }
   const a = t.dataset.act, id = t.dataset.id;
   if (a === 'close') return closeModal();
   if (a === 'train') { if ($('#modal').classList.contains('on')) closeModal(); return openTrain(); }
