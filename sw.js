@@ -1,5 +1,5 @@
 // GYM Club · guarda la app en el móvil para que abra al instante
-const V = 'gymclub-v13';
+const V = 'gymclub-v14';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './lib/supabase.js', './lib/three.module.min.js', './lib/OrbitControls.js', './icons/icon-192.png?v=2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k))))); self.clients.claim(); });
